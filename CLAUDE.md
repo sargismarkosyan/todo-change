@@ -19,7 +19,7 @@ working here.**
 | No backend, localStorage, no build step — and why | [specs/setup/constraints.md](specs/setup/constraints.md) |
 | The gates, and what each failure means | [specs/setup/pipeline.md](specs/setup/pipeline.md) |
 | How to write a test the pipeline accepts | [specs/setup/testing.md](specs/setup/testing.md) |
-| The `refine-spec` and `feedback` skills | [specs/setup/skills.md](specs/setup/skills.md) |
+| The `refine-spec` and `feedback` skills, and one per map folder | [specs/setup/skills.md](specs/setup/skills.md) |
 | How the spec layers fit together | [specs/README.md](specs/README.md) |
 | Who the app is for | [specs/personas/](specs/personas/README.md) |
 | What they actually do with it | [specs/workflows/](specs/workflows/README.md) |
@@ -56,7 +56,7 @@ working here.**
   candidate.
 - **Rule ids are permanent.** Reword a `Rule:` line freely; changing its
   `@rule:<id>` orphans every test pointing at it.
-- **Never touch `src/` from a skill.** Both skills stop at the spec.
+- **Never touch `src/` from a skill.** Every skill stops at the spec.
 - **`main` is protected.** Branch, then land it by pull request — direct pushes
   are rejected for everyone. The `Verify` check must be green to merge.
 - **Close the issue when the job is answered**, not when its literal request is
@@ -94,7 +94,7 @@ specs/workflows/      the six attempts, in Gherkin, each walked by a test
 specs/                spec.md, features (Gherkin), changes
 tests/                unit/, behaviour/ and workflows/
 tools/                gherkin.mjs, trace.mjs, test.mjs
-.claude/skills/       refine-spec, feedback
+.claude/skills/       refine-spec, refine-{workflows,journeys,personas}, feedback
 .github/workflows/    CI and Pages deploy
 docs/screenshots/     the series — one animated GIF per version
 ```
