@@ -1,4 +1,4 @@
-@workflow:correct-a-line @persona:nell @journey:keeping-what-you-cook
+@workflow:correct-a-line @persona:nell @persona:theo @journey:keeping-what-you-cook
 Feature: Correct a line
 
   When a recipe was dictated out of order — "cream the butter and sugar, oh,

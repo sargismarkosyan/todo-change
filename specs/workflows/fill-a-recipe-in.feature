@@ -1,4 +1,4 @@
-@workflow:fill-a-recipe-in @persona:nell @journey:keeping-what-you-cook
+@workflow:fill-a-recipe-in @persona:nell @persona:theo @journey:keeping-what-you-cook
 Feature: Fill a recipe in
 
   When a recipe exists as a name with nothing under it,

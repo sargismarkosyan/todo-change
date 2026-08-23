@@ -5,7 +5,15 @@ One file per persona, one `@persona:<id>` tag at the top of each. A persona is
 
 | File | Tag | |
 |---|---|---|
-| [nell.md](nell.md) | `@persona:nell` | Who this app is for. |
+| [nell.md](nell.md) | `@persona:nell` | Who this app was built for: the recipes are hers and some exist nowhere else. |
+| [theo.md](theo.md) | `@persona:theo` | Added in 0021. Gets his recipes from a model and cannot find the good version again. |
+
+**Two personas is a cost, not a feature.** Every change spec must now say which
+of them it serves, and a change that serves one at the other's expense has to
+argue for that out loud. They overlap in what they do and diverge in why: Nell
+is keeping something irreplaceable, Theo is trying to land the same result
+twice. Where the six workflows sit between them is
+[`../workflows/README.md`](../workflows/README.md)'s question, not this file's.
 
 **The gate runs both ways.** Every workflow in
 [`../workflows/`](../workflows/README.md) must name at least one live persona,
