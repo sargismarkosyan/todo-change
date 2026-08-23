@@ -226,7 +226,7 @@ function listDocs(dir) {
   try {
     return readdirSync(dir)
       .sort()
-      .filter((entry) => entry.endsWith('.md') && entry !== 'README.md')
+      .filter((entry) => entry.endsWith('.md') && entry !== 'README.md' && entry !== 'TEMPLATE.md')
       .map((entry) => join(dir, entry));
   } catch (err) {
     if (err.code === 'ENOENT') return [];

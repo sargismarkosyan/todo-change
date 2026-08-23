@@ -1,4 +1,4 @@
-@workflow:throw-something-out @persona:nell @journey:keeping-what-you-cook
+@workflow:throw-something-out @persona:nell
 Feature: Throw something out
 
   When a recipe turned out badly and is not going to be made again, or a whole

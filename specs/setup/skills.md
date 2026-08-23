@@ -140,11 +140,34 @@ describing a product that changed two versions ago. Nothing reports that — it 
 a git question rather than a file question, and until it is a check it is this
 skill's job, done by hand.
 
-**What it does.** Reads the journey against the workflow files it names, id by
-id and in the order they are first reached. Keeps the layer in its own costume:
-a checkable sentence belongs in a workflow, a judgment about which workflow
-matters belongs in the evaluative README, and a seam that is somebody's fault is
-an issue rather than an arc. Says when the journey was last true.
+**What it does.** Runs as an **interview**, and the questions are different from
+the persona skill's: *walk me through the last time* rather than *what do you
+usually do*, because a hypothetical returns a guess dressed as a fact. It asks
+about the gaps rather than the sittings — the workflows already have the sittings
+— how long those gaps were, where the person nearly stopped, and what they had
+expected. It never asks anyone to name the phases; that synthesis is the skill's,
+and handing it over returns someone's mental model of the product instead of
+their experience of it.
+
+Then it holds the file to the **anatomy**: one actor and one scenario (two
+personas means two journeys), phases in time order (if they can be reordered, it
+is a category list), what the person does *and thinks and feels* at each (actions
+alone are a flow chart), and an ending in **seams** rather than description — the
+gap, the nearest attempt to it, and whether anything owns it at all. A seam
+nobody owns is the most valuable sentence in the layer.
+
+It keeps the layer in its own costume: a checkable sentence belongs in a
+workflow, a ranking belongs in the evaluative README, generic human behaviour
+independent of the product is an experience map, and backstage process is a
+service blueprint. Then it says when the journey was last true.
+
+**What it refuses.** A journey where every phase goes well — that is a
+future-state map wearing the costume of what happens, and the seams are precisely
+the parts that do not go well. Future-state is legitimate and must announce
+itself in its first line.
+
+The rules are sourced at the foot of the skill: NN/g's journey-mapping zones and
+mapping-methods cheat sheet, and Kalbach's *Mapping Experiences*.
 
 **What it never does.** Write Gherkin. Invent a gate for prose — the folder is
 unasserted on purpose, and the only norm it enforces is the repo-wide one it

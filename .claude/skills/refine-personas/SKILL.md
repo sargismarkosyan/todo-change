@@ -103,11 +103,11 @@ table — that is what makes this a refinement skill rather than an editing one.
   it is a guess wearing a fact's clothes. The colour in a persona is there to
   make them memorable; it never wins an argument, and a spec that leans on it has
   found nothing.
-- **Say which kind of persona this is — in one line.** Lightweight, qualitative,
-  statistical; it is lightweight until somebody has interviewed the real users.
-  That line earns its place only by telling the reader what to do when the file
-  does not answer — *ask, do not extrapolate*. Anything longer is provenance, and
-  provenance belongs in the change spec that gathered it.
+- **Keep provenance out of it.** Who was interviewed, when, how much was
+  inferred, whether anyone has met a real user at all: that is the change spec's
+  to record. In the persona it takes the opening lines and gets read as part of
+  the description. What the file carries instead is the questions nobody has
+  answered, at the foot, so the next reader asks rather than extrapolating.
 - **No requirements, anywhere in it.** A persona holds three things: the
   **problem**, the **habits**, the **desires** — what he struggles with, what he
   actually does, what he wants to be true afterwards. The moment a line says what

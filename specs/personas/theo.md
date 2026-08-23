@@ -13,8 +13,12 @@ answer every time, and faster than asking for it again.
 
 Cooks most nights, usually for his family: two of them some nights, six on
 others, and a relative who cannot have dairy. He is not a cook and has no wish to
-become one — he wants to eat well without losing an evening to a mistake, so he
-follows a recipe instead of improvising.
+become one — cooking is an obligation he would rather discharge well than enjoy,
+so he follows a recipe instead of improvising.
+
+Technically fluent, and it matters twice over: a chat assistant is his first
+tool for anything, and the reason he has never built himself a system for this is
+that he judged it not worth the time — not that he could not.
 
 Gets it from a model: web search, a chat assistant, whatever answers first. He
 keeps it nowhere — no folder, no notes app — and has already decided that a
@@ -33,9 +37,7 @@ Sometimes a change was wrong and he wants back what he had.
 
 ## What this file does not know
 
-One secondhand interview, no research; the transcript is in
-[0021](../changes/0021-a-second-person.md). Where it does not answer, ask him
-rather than extrapolating — starting with these:
+Ask him rather than extrapolating, starting with these:
 
 - whether he ever wants a recipe a person wrote, or only a model's;
 - what he does with a dish he made once and will not make again;
