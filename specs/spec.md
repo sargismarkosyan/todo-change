@@ -165,6 +165,11 @@ Used consistently in specs, code, and UI copy:
 - **the ribbon** — the band of the open book's colour down the binding edge of
   the page, sewn in at the head and hanging past the foot. What says which book
   is on screen without being read. Not "the accent bar", not "the stripe".
+- **the ribbon end** — the small mark of a book's colour beside its name,
+  wherever a book is named away from its own page: every row of the book menu,
+  and every recipe at the home or in a search. The cut end of the ribbon,
+  showing out of the book. Not "a swatch" — those are the six that are pressed
+  — not "a dot", not "a tag", and never "a badge".
 - **the swatches** — the strip of six in the book menu, one press each, that
   colours the open book. Not "the palette" — that word is the stylesheet's — and
   never "the colour picker", which is the thing they exist instead of.

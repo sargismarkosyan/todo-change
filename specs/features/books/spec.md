@@ -67,8 +67,10 @@ what makes an all-whitespace book impossible.
 ## Colour
 
 **A book is bound in one of six colours**, and wears it down the binding edge of
-the page — the ribbon and the stitching — and beside its name in the book menu.
-What that looks like is `../always/spec.md`; what it is *for* is here.
+the page — the ribbon and the stitching — and as a ribbon end beside its name
+everywhere else it is named: every row of the book menu, and every recipe that
+names its book at the home or in a search. What that looks like is
+`../always/spec.md`; what it is *for* is here.
 
 It is for the sentence two sections up: a page of five recipe names looks much
 the same in any book, and writing into the wrong one is the mistake this feature
@@ -100,6 +102,14 @@ and no third state.
 reason: the rows used to switch stay clear of controls. A new book is red and is
 coloured later or never — the one place this app refuses to add a decision is
 making something, and `create-notepad-opens-it-empty` is why.
+
+**Wherever the name goes, the colour goes.** A colour that stops at the edge of
+its own book is not an identity, it is a decoration on one screen — and the
+screen it was missing from was the home, the only place recipes from every book
+are read in one column. 0015 deliberately left those rows in words alone and
+called the alternative *"a defensible idea and a different version"*; 0025 is
+that version. What is added is the mark the book menu already wore, not a second
+mechanism for the same meaning.
 
 **Colour never says anything on its own.** Every place a book's colour appears,
 its name appears beside it. The tempting next change is a book menu of swatches
