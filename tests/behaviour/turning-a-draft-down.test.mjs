@@ -58,6 +58,18 @@ rule('draft-dismissed-changes-nothing', () => {
 });
 
 rule('draft-can-fail', () => {
+  test('an answer that is not a recipe changes nothing', async () => {
+    const app = await book(fakeModel({ rubbish: true }));
+
+    await app.askForDraft('Apple pie');
+    await app.settle();
+
+    assert.equal(await app.note(), 'Nothing drafted.');
+    assert.deepEqual(await app.proposed('ingredients'), []);
+    assert.deepEqual(await app.proposed('steps'), []);
+    assert.deepEqual(await app.ingredients('Apple pie'), []);
+  });
+
   test('nothing came back', async () => {
     const app = await book(fakeModel({ drafts: drafts([], []) }));
 
