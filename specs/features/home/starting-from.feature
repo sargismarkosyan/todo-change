@@ -1,4 +1,4 @@
-@feature:home-picks @workflow:find-a-recipe
+@feature:home-picks @workflow:find-the-one-that-worked
 Feature: Somewhere to start from
 
   A front door with an empty search box and nothing under it is a dead end: it

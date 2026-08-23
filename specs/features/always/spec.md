@@ -1,19 +1,20 @@
-# Guarantees — general spec
+# Always — general spec
 
-**A guarantee is a property every workflow holds.** It has no trigger, no
-attempt and no end state, so it cannot be walked — which is exactly why it is
-not a workflow, and why *Cook from it* and *Return* spent five versions on the
-list of five collecting strays. See
+**Some things must be true everywhere.** They have no trigger, no attempt and no
+end state, so they cannot be walked — which is exactly why they are not
+workflows, and why *Cook from it* and *Return* spent five versions on the list of
+five collecting strays. See
 [`../../workflows/README.md`](../../workflows/README.md#what-is-not-a-workflow).
 
-The ids are declared in [`../../spec.md`](../../spec.md) under *What it must
-always be*, and asserted by ordinary feature files carrying `@guarantee:<id>`.
-Most of those files live in the area they are about — `storage/` asserts
-`survives-return`, `recipes/reading` asserts `readable-while-cooking` and
-`nothing-is-finished`.
+They are written as prose in [`../../spec.md`](../../spec.md) under *What it must
+always be*, and asserted by ordinary feature files — which still name the
+workflow they sit in, because there is only one way for a feature to say what it
+serves. Most of them live in the area they are about: `storage/` asserts that
+what is on screen survives a refresh, `recipes/reading` that a recipe is legible
+with your hands full and that nothing is ever finished.
 
-**This folder is the exception, and holds features rather than guarantees.** Two
-files sit here because their subject is the whole page rather than one thing on
+**This folder holds the two that belong to no one area.** They sit here because
+their subject is the whole page rather than one thing on
 it: `paper.feature` and `within-reach.feature`. They are ordinary feature files
 with ordinary rules and ordinary tests.
 
@@ -70,7 +71,7 @@ taste is *not allowed to cost*.
 
 ## Readable while cooking — what the look is not allowed to cost
 
-`@guarantee:readable-while-cooking`. Two things, and they are the reason
+*Legible at a glance, and from a step back.* Two things, and they are the reason
 `paper.feature` exists at all.
 
 **The glance stays first.** `../../spec.md` says the app must be legible at a
@@ -139,7 +140,7 @@ four words and tiring in forty, and cooking from a recipe is the forty.
 
 ## Within reach
 
-`@guarantee:within-reach`. Version 0017 audited the look whole, with fresh eyes,
+*Reachable by every hand.* Version 0017 audited the look whole, with fresh eyes,
 against the checkable accessibility standards rather than against taste. Most of
 it held, because most of it was already a rule: every colour a recipe is read in
 is contrast-gated by `ink-reads-on-paper`, the six bindings by

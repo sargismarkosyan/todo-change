@@ -1,4 +1,4 @@
-// specs/workflows/organise-the-books.feature
+// specs/workflows/find-the-one-that-worked.feature
 //
 // The one workflow that pays off somewhere else: nothing here helps the person
 // doing it, in the moment they do it. Every walkthrough therefore ends by coming
@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { workflow } from '../support/covers.mjs';
 import { openStore, openAppWithContents, storedBooks } from '../support/app.mjs';
 
-workflow('organise-the-books', () => {
+workflow('find-the-one-that-worked', () => {
   test('a new book for a new occasion', async () => {
     const app = await openAppWithContents('Apple cake');
 

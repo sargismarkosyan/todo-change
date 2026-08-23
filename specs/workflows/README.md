@@ -10,37 +10,41 @@ It is deliberately narrower than two words it gets confused with:
 |---|---|---|---|
 | **workflow** | one sitting | a trigger and an end state | `*.feature`, in this folder — **asserted** |
 | **journey** | months, and the gaps between | the arc, and the seams between workflows | [`../journeys/`](../journeys/README.md) — prose, never asserted |
-| **job** | the whole reason for using the app | why bother at all | one line inside each workflow, and in [`../personas/nell.md`](../personas/nell.md) |
+| **job** | the whole reason for using the app | why bother at all | one line inside each workflow, and in [`../personas/theo.md`](../personas/theo.md) |
 
 "Workflow" is kept over "user flow" because the latter conventionally means a
 diagram of screens, and [`../README.md`](../README.md) already bans specs that
 know the UI has parts.
 
-## The six
+## The four
 
 | Workflow | Trigger | Ends when |
 |---|---|---|
-| [`name-a-recipe`](name-a-recipe.feature) | someone is reading one out; the thing in the oven worked | it is at the top of the contents — 3s, no mouse |
-| [`fill-a-recipe-in`](fill-a-recipe-in.feature) | a recipe exists with nothing under it | it is cookable, by hand or a line at a time from a draft |
-| [`find-a-recipe`](find-a-recipe.feature) | deciding what to make, or wanting a specific one | the recipe is open |
-| [`correct-a-line`](correct-a-line.feature) | dictated out of order; a line is wrong | the order is right |
+| [`get-something-to-cook`](get-something-to-cook.feature) | home with no plan and people to feed | a cookable recipe is in front of him, in the app |
+| [`cook-and-correct`](cook-and-correct.feature) | the pan is going and what he is doing has stopped matching what it says | the recipe says what he just cooked |
+| [`find-the-one-that-worked`](find-the-one-that-worked.feature) | he wants the dish that came out well, weeks later | the recipe is open |
 | [`throw-something-out`](throw-something-out.feature) | it turned out badly; a book was a bad idea | it is gone |
-| [`organise-the-books`](organise-the-books.feature) | too many to tell apart; one is misnamed | the shelf reads at a glance |
+
+They are cut from the two journeys rather than from the feature folders — the
+first three are phases of an arc somebody described, which is why none of them
+is named after a part of the app. The fourth is the exception and says so in its
+own file: no journey reaches the moment somebody throws something out.
 
 No numbers on the filenames. `01-`, `02-` would imply a sequence, and these are
-independent attempts fired by different triggers — the numbering would be
-inventing an order that is not true.
+independent attempts fired by different triggers.
 
 ## Reading this as a map
 
-**Naming a recipe and finding one are where the value is.** Filling one in is
-what the naming was for. Correcting a line and throwing something out are
-maintenance. Organising the books pays off entirely inside finding one.
+**Correcting at the hob is where the value is.** Both journeys land on the same
+finding: a dish made four times is four rounds from what the model first handed
+over, and it is the fourth version that is worth having. Everything else exists
+to make that possible — `get-something-to-cook` produces the thing to correct,
+`find-the-one-that-worked` hands the result back weeks later.
 
-Most good changes make writing a recipe down shorter, or make a recipe easier to
-find. **Most bad ones add a field to the writing to serve something that happens
-once a year.** If a change makes `name-a-recipe` longer, the thing it buys had
-better arrive in `find-a-recipe`, and the spec had better say so out loud.
+Most good changes make one of those two shorter. **Most bad ones add a step to
+getting something to cook in order to serve something that happens once a
+year.** If a change makes `get-something-to-cook` longer, what it buys had better
+arrive in one of the other two, and the spec had better say so.
 
 This paragraph is evaluative and the [journeys](../journeys/README.md) are
 descriptive. They are not the same document and must not collapse into each
@@ -49,15 +53,14 @@ matters.
 
 ## What is *not* a workflow
 
-**Guarantees.** *Cook from it* and *Return* were on the old list of five and
+**Things that must always be true.** *Cook from it* and *Return* were on the old list of five and
 neither is a bounded attempt: their steps were literally *"Look at it. Keep
 looking at it."* and *"Open the app. Look."* A property with no trigger and no
 end state cannot be walked, so it cannot be a workflow — and a bucket nothing
 can be walked in fills up with strays, which is exactly what happened.
 
-They are now `@guarantee:` ids, declared in [`../spec.md`](../spec.md) under
-*What it must always be*, and asserted **inside** every workflow above rather
-than in a folder of their own. Every workflow's last example comes back to the
+They are now prose in [`../spec.md`](../spec.md) under *What it must always be*,
+asserted **inside** every workflow above rather than in a folder of their own. Every workflow's last example comes back to the
 app and finds it exactly as left; that is `survives-return` asserted six times
 instead of once.
 
@@ -72,11 +75,10 @@ because no workflow file can hold a seam between two workflows.
 
 | Check | Level |
 |---|---|
-| every feature names ≥1 live `@workflow:` or `@guarantee:` | error |
+| every feature names ≥1 live `@workflow:` | error |
 | every workflow is claimed by ≥1 feature | error |
 | every workflow names ≥1 live `@persona:` | error |
 | every persona is named by ≥1 workflow, or is `@retired` | error |
-| every guarantee is claimed by ≥1 feature, or is `@planned` | error |
 | every workflow is walked by ≥1 end-to-end test | error |
 | a journey naming a workflow that does not exist | error |
 | a workflow naming no journey | warning |

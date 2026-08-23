@@ -115,13 +115,13 @@ whole requirement is that **nothing a person can see moves**.
 
 **[Change 0016](../changes/0016-somebody-elses-frame.md) is the worked example.**
 The Vue migration was taken for the organisation that owns the code, not for
-Nell. Its spec says so in its first paragraph and spends its length arguing the
+Theo. Its spec says so in its first paragraph and spends its length arguing the
 trade in the open, and every workflow came out the far side with exactly the
 shape it went in with — which was the requirement.
 
 What such a change still owes:
 
-- **A numbered change spec.** *Who this is for* says **not Nell**, out loud, and
+- **A numbered change spec.** *Who this is for* says **not Theo**, out loud, and
   argues for whoever it is for instead.
 - **An acceptance check proportional to the risk.** A rewrite that changes
   nothing visible is the one kind of change where "it looks fine" and "it is

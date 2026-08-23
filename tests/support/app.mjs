@@ -2,11 +2,12 @@
 // uses: the contents, a recipe, its ingredients, its method, the open book.
 //
 // Tests drive this rather than the modules directly, so that a rule about what
-// Nell sees is checked against what is actually on screen. index.html and
+// Theo sees is checked against what is actually on screen. index.html and
 // styles.css are the real files — a test asking whether anything on screen
 // offers a tick box is asking the same page the browser gets.
 
 import { readFileSync } from 'node:fs';
+import { createModel } from '../../src/suggesting.mjs';
 import { JSDOM } from 'jsdom';
 import { LEGACY_KEY, NOTEPADS_KEY, STORAGE_KEY } from '../../src/storage.mjs';
 
@@ -407,7 +408,7 @@ async function open(seed, model = null, at = 'book', day = null) {
      * How solid a grip is drawn, with nothing hovered.
      *
      * The number a step shows is drawn by the grip, so a grip that faded until
-     * hovered would take the numbering with it — which features/guarantees/spec.md
+     * hovered would take the numbering with it — which features/always/spec.md
      * does not allow. jsdom cannot compute pseudo-element styles, so the number
      * itself is checked by hand in the browser; this checks the thing it rides
      * on.
@@ -736,7 +737,7 @@ async function open(seed, model = null, at = 'book', day = null) {
 
     // ---- books -----------------------------------------------------------
     //
-    // Everything below reaches through the menu, because that is where Nell
+    // Everything below reaches through the menu, because that is where Theo
     // reaches. Reading what books exist opens it, the way looking at them does.
 
     /** The name of the book on screen, as the header shows it. */
@@ -898,7 +899,7 @@ async function open(seed, model = null, at = 'book', day = null) {
 /**
  * An app whose contents already reads exactly these recipes, top to bottom —
  * the mirror of Gherkin's `Given the contents reads:`. Built through the box, so
- * the setup is the same path Nell takes; newest-first means writing in reverse.
+ * the setup is the same path Theo takes; newest-first means writing in reverse.
  */
 export async function openAppWithContents(...names) {
   const app = await openApp();
@@ -949,6 +950,7 @@ export function fakeModel({
   silent = false,
   holds = false,
   fetchFails = false,
+  rubbish = false,
 } = {}) {
   const never = () => new Promise(() => {});
   const gaveUp = () => Promise.reject(new Error('the model gave up'));
@@ -959,27 +961,51 @@ export function fakeModel({
   // A draft the test drives, for what happens while one is still out.
   let answer = null;
 
-  return {
-    availability: () => (cannotSay ? gaveUp() : Promise.resolve(state)),
-    prepare(onProgress) {
-      report = onProgress;
-      if (fetchFails) return gaveUp();
-      return new Promise((resolve) => {
-        finish = resolve;
-      });
-    },
-    draft: () => {
+  // The model answers in JSON, because that is what the real one is asked for
+  // and what the app has to read back.
+  const session = () => ({
+    prompt: () => {
       if (fails) return gaveUp();
       if (silent) return never();
-      if (holds) return new Promise((resolve) => { answer = () => resolve(drafts); });
-      return Promise.resolve(drafts);
+      if (holds) {
+        return new Promise((resolve) => {
+          answer = () => resolve(JSON.stringify(drafts));
+        });
+      }
+      // An answer that is not two lists of lines: the shape the app has to
+      // survive, rather than a refusal it can report.
+      if (rubbish) return Promise.resolve('sorry, I only know pancakes');
+      return Promise.resolve(JSON.stringify(drafts));
     },
+    destroy: () => {},
+  });
 
+  const scope = {
+    LanguageModel: {
+      availability: () => (cannotSay ? gaveUp() : Promise.resolve(state)),
+      create: ({ monitor } = {}) => {
+        // Only a fetch is watched; a draft opens a session and asks its one
+        // question. Which one this is, is which one the app asked for.
+        if (!monitor) return Promise.resolve(session());
+        monitor({
+          addEventListener: (_event, listen) => {
+            report = listen;
+          },
+        });
+        if (fetchFails) return gaveUp();
+        return new Promise((resolve) => {
+          finish = () => resolve(session());
+        });
+      },
+    },
+  };
+
+  return Object.assign(createModel(scope), {
     /** Let a held draft come back. */
     answers: () => answer?.(),
 
     /** Drive the download from the test. */
-    reaches: (loaded) => report?.(loaded),
+    reaches: (loaded) => report?.({ loaded }),
     arrives: () => finish?.(),
-  };
+  });
 }

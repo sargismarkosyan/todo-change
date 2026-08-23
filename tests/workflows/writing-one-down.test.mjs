@@ -1,7 +1,7 @@
-// specs/workflows/name-a-recipe.feature
+// specs/workflows/get-something-to-cook.feature
 //
 // A walkthrough, not a rule check. Trigger to end state in one sequence, then
-// back to the app to find it as it was left — which is @guarantee:survives-return
+// back to the app to find it as it was left — which is the trustworthy promise
 // asserted where it actually matters rather than once, in storage/.
 
 import { test } from 'node:test';
@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { workflow } from '../support/covers.mjs';
 import { openApp, openAppWithContents } from '../support/app.mjs';
 
-workflow('name-a-recipe', () => {
+workflow('get-something-to-cook', () => {
   test('a recipe arrives mid-call', async () => {
     const app = await openApp();
     const book = await app.openBook();

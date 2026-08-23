@@ -7,9 +7,9 @@ it is in.
 
 It exists because books created the problem. Before version 0006 there was one
 contents page and nothing to search; now there are several, and a recipe you
-cannot place is one you have to go looking for book by book. `personas/nell.md` names
+cannot place is one you have to go looking for book by book. `personas/theo.md` names
 "hunting for the recipe they know is in there somewhere" as one of the four
-things that annoy Nell, and books made that worse before this made it better.
+things that annoy Theo, and books made that worse before this made it better.
 
 ## A search is a way of looking, not a thing you have
 

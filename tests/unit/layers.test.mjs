@@ -1,5 +1,5 @@
 // Unit tests for the layers above features — workflows, personas, journeys and
-// the guarantee ids in specs/spec.md.
+// the workflow, persona and journey layers.
 //
 // No rule() reference here on purpose: this is pipeline machinery, not app
 // behaviour, so no Gherkin Rule describes it. Same exemption as
@@ -11,7 +11,6 @@ import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
-  loadGuarantees,
   loadTagged,
   loadWorkflows,
   parseFeature,
@@ -173,36 +172,3 @@ describe('workflowsNamedIn', () => {
   });
 });
 
-describe('loadGuarantees', () => {
-  test('reads the ids and the planned flag off the bullets', () => {
-    const path = write(
-      'spec.md',
-      [
-        '## What it must always be',
-        '',
-        '- `@guarantee:instant` `@planned` — **Instant.** Nothing waits.',
-        '- `@guarantee:survives-return` — **Trustworthy.** It comes back.',
-        '',
-        'Prose mentioning `@guarantee:survives-return` again, not in a bullet.',
-        '',
-      ].join('\n'),
-    );
-    const { guarantees, errors } = loadGuarantees(path);
-    assert.deepEqual(errors, []);
-    assert.deepEqual(guarantees.map((g) => g.id), ['instant', 'survives-return']);
-    assert.equal(guarantees[0].planned, true);
-    assert.equal(guarantees[1].planned, false);
-  });
-
-  test('rejects the same id declared twice', () => {
-    const path = write(
-      'twice.md',
-      '- `@guarantee:instant` — one\n- `@guarantee:instant` — two\n',
-    );
-    assert.match(loadGuarantees(path).errors.join('\n'), /declared twice/);
-  });
-
-  test('rejects a spec with no guarantee bullets at all', () => {
-    assert.match(loadGuarantees(write('none.md', '# Nothing\n')).errors.join('\n'), /no "@guarantee:<id>" bullets/);
-  });
-});

@@ -1,4 +1,4 @@
-@feature:suggesting-placing @workflow:fill-a-recipe-in
+@feature:suggesting-placing @workflow:get-something-to-cook
 Feature: Where a proposal sits
 
   The model knows where its lines go. Asked to fill in a method that already
