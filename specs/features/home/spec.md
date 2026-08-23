@@ -57,7 +57,8 @@ away, and a pinned tab is already there.
 
 Since version 0014 the home leads with **the favourites**: the recipes starred in
 their books, above the picks, each naming the book it is in and opened the same
-way a pick is.
+way a pick is. Since 0025 each also wears that book's ribbon end, at the outside
+edge where the book menu puts it.
 
 They answer the other half of the fridge-door moment. The picks are for having
 nothing in mind; these are for having *almost* something — it is Tuesday, it is
@@ -81,9 +82,15 @@ feature nobody has used yet gets advertised.
 
 ## The picks
 
-Three recipes, from any book, each naming the book it is in. They are the reason
-the front door is worth opening: the only place in this app that shows something
-from a book nobody asked for.
+Three recipes, from any book, each naming the book it is in and wearing its
+ribbon end. They are the reason the front door is worth opening: the only place
+in this app that shows something from a book nobody asked for.
+
+**The colour and the name travel together**, on all three lists, because they
+are one row — see `../books/a-recipe-says-which-book.feature`. The name is what
+the row says; the colour is what it is recognised by before it is read. The book
+name itself stays in the red every name on this page is written in: a book's
+colour marks, it is never read.
 
 **Never one already starred above them.** With favourites on the same screen, a
 pick repeating one is a wasted slot — and the picks' whole value is reaching into

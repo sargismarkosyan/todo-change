@@ -43,6 +43,12 @@ The recipe's name and **the book it is in**. The book name is not decoration:
 "find it regardless of which book" is only useful if the answer says which one,
 and it is the thing the person searching did not know.
 
+Since 0025 that book's **ribbon end** sits at the same edge, so a page of
+results is grouped by book before it is read down. The name stays in the
+ordinary red — the colour is a mark beside it, never the word itself, and the
+row is the same one the home draws. See
+`../books/a-recipe-says-which-book.feature`.
+
 When the match was in an ingredient rather than the name, the result also shows
 that line — otherwise a result reading "Thursday casserole" for a search of
 "chicken" looks like a bug. A name match shows no line, because the name already

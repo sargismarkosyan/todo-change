@@ -838,25 +838,39 @@ export function mountApp(doc, storage, model = null, now = () => new Date()) {
     // this is here, and repeating a line under it is noise.
     if (line !== null) inside.push(h('span', { class: 'result__line' }, line));
 
-    return h('li', { class: 'result', 'data-id': recipe.id, key: `${book.id}:${recipe.id}` }, [
-      // The whole result is the target, because all of it is one answer.
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'result__open',
-          onClick: () => {
-            // The whole way: the book it lives in opens, and the recipe opens in
-            // it. Anything less leaves a recipe on screen with no book behind
-            // it, and the box at the top writes into whichever book is open.
-            readingId.value = recipe.id;
-            stopFinding();
-            goToBook(book.id);
+    return h(
+      'li',
+      {
+        class: 'result',
+        'data-id': recipe.id,
+        key: `${book.id}:${recipe.id}`,
+        // The book this row names, not the book on screen — these lists reach
+        // across every book, and a search run from the plum book finds things
+        // in the green one. Setting it here is what puts the ribbon end at the
+        // end of the name below.
+        'data-colour': colourOf(book),
+      },
+      [
+        // The whole result is the target, because all of it is one answer.
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'result__open',
+            onClick: () => {
+              // The whole way: the book it lives in opens, and the recipe opens
+              // in it. Anything less leaves a recipe on screen with no book
+              // behind it, and the box at the top writes into whichever book is
+              // open.
+              readingId.value = recipe.id;
+              stopFinding();
+              goToBook(book.id);
+            },
           },
-        },
-        inside,
-      ),
-    ]);
+          inside,
+        ),
+      ],
+    );
   }
 
   // ---- the book menu -------------------------------------------------------

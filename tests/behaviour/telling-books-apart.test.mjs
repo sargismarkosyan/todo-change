@@ -96,23 +96,40 @@ rule('colour-is-never-the-only-thing-saying-which-book', () => {
     // the row reads. A colour said twice is a colour somebody has to hear.
     assert.deepEqual(await (await app.bookColours()).map(([name]) => name), ['Sweets', 'Dinner']);
   });
+
+  test('at the front door, where the mark is all there is room for', async () => {
+    const app = await open();
+    await app.colourBook('teal');
+    await app.writeDown('Apple cake');
+    await app.star('Apple cake');
+
+    const home = await openHome(await app.stored(), { day: '2026-08-21' });
+    // The row wears the mark, and the row still says "Sweets". The tempting
+    // next change is a column of marks with the names dropped for room.
+    assert.deepEqual(await home.worn('favourites'), [['Apple cake', 'Sweets', 'teal']]);
+  });
 });
 
 rule('every-book-colour-shows-on-paper', () => {
   test('the six a book can be bound in', async () => {
     const page = resolve(token('page'));
     const ground = resolve(token('paper'));
+    // The third surface since 0025: the ribbon end on a row of the favourites,
+    // the picks or the results sits on a card, which is lighter than both.
+    const card = resolve(token('card'));
 
     for (const colour of BOOK_COLOURS) {
       const hex = resolve(token(`book-${colour}`));
-      assert.ok(
-        contrast(hex, page) >= 3,
-        `${colour} is ${contrast(hex, page).toFixed(2)} to 1 against the page`,
-      );
-      assert.ok(
-        contrast(hex, ground) >= 3,
-        `${colour} is ${contrast(hex, ground).toFixed(2)} to 1 against the ground`,
-      );
+      for (const [against, paper] of [
+        ['the page', page],
+        ['the ground', ground],
+        ['a card', card],
+      ]) {
+        assert.ok(
+          contrast(hex, paper) >= 3,
+          `${colour} is ${contrast(hex, paper).toFixed(2)} to 1 against ${against}`,
+        );
+      }
     }
   });
 

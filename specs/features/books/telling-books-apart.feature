@@ -12,6 +12,11 @@ Feature: Telling one book from another without reading
   word. The stitching beside it takes the same colour, because a book is bound in
   one colour of thread and one ribbon rather than two.
 
+  The third place a book's colour is seen — beside every recipe that names its
+  book, at the home and in a search — is `a-recipe-says-which-book.feature`,
+  because those rows are recipes rather than books and read from a contents
+  rather than a shelf.
+
   What the colour is not allowed to cost is in spec.md next to this file, and
   the two guarantees that hold it there are below: nothing coloured goes under
   text, and nothing is ever identified by colour alone.
@@ -63,12 +68,20 @@ Feature: Telling one book from another without reading
         | Sweets |
         | Dinner |
 
+    Example: at the front door, where the mark is all there is room for
+      Given the book "Sweets" holds "Apple cake"
+      And I colour the open book "teal"
+      And "Apple cake" is a favourite
+      When the app is opened at the home
+      Then the favourite "Apple cake" names the book "Sweets"
+
   @rule:every-book-colour-shows-on-paper
-  Rule: All six colours clear 3 to 1 against the page and against the ground
+  Rule: All six colours clear 3 to 1 against the ground, the page and a card
 
     Example: the six a book can be bound in
       Then each of the six book colours clears 3 to 1 against the page
       And each of the six book colours clears 3 to 1 against the ground
+      And each of the six book colours clears 3 to 1 against a card
 
   @rule:the-front-door-has-no-ribbon
   Rule: At the home no book is open, so there is no ribbon

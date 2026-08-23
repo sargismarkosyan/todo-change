@@ -1279,13 +1279,35 @@ body {
 }
 
 /* The book is the thing the person searching did not know, so it is written in
-   the hand that labels the book itself. */
+   the hand that labels the book itself.
+
+   The red is hard rather than `var(--thread)` on purpose: these lists reach
+   across every book, so the book named here is usually not the book on screen.
+   Following the open book's thread would say the wrong thing confidently. */
 .result__book {
   flex: none;
   color: var(--red);
   font-family: var(--hand);
   font-size: 1.25rem;
   line-height: 1;
+}
+
+/* The ribbon end, the same mark the book menu has worn since 0015: which book,
+   seen before the name is read. It hangs off the book name rather than off the
+   row so that a long recipe name wrapping the row cannot leave it stranded on a
+   line of its own, or push it under the matched ingredient.
+
+   The name keeps the ordinary red above — the colour is the mark, never the
+   word. See specs/features/books/a-recipe-says-which-book.feature. */
+.result__book::after {
+  content: "";
+  display: inline-block;
+  margin-left: 0.4rem;
+  width: 0.35rem;
+  height: 0.8em;
+  vertical-align: -0.05em;
+  background: var(--thread);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
 }
 
 /* Only there when the name did not match: without it, a result nobody can see
