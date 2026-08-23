@@ -15,11 +15,10 @@
 // directions on purpose — one direction alone lets a layer fill with strays, or
 // go stale with nobody pointing at it:
 //
-//   feature   -> workflow / guarantee    every feature says what it serves
+//   feature   -> workflow               every feature says what it serves
 //   workflow  -> feature                 no workflow nothing implements
 //   workflow  -> persona                 no workflow for nobody
 //   persona   -> workflow                no persona nobody does anything as
-//   guarantee -> feature                 no always-claim nothing asserts
 //   workflow  -> test                    no walkthrough nothing walks
 //   journey   -> workflow                no dangling reference
 //
@@ -31,7 +30,6 @@ import {
   JOURNEYS_DIR,
   PERSONAS_DIR,
   loadFeatures,
-  loadGuarantees,
   loadTagged,
   loadWorkflows,
   tagValues,
@@ -155,11 +153,9 @@ for (const feature of features) {
 const { workflows, workflowsById, errors: flowErrors, warnings: flowWarnings } = loadWorkflows();
 const { docs: personas, docsById: personasById, errors: personaErrors } = loadTagged(PERSONAS_DIR, 'persona');
 const { docs: journeys, docsById: journeysById, errors: journeyErrors } = loadTagged(JOURNEYS_DIR, 'journey');
-const { guarantees, errors: guaranteeErrors } = loadGuarantees();
-errors.push(...flowErrors, ...personaErrors, ...journeyErrors, ...guaranteeErrors);
+errors.push(...flowErrors, ...personaErrors, ...journeyErrors);
 warnings.push(...flowWarnings);
 
-const guaranteesById = new Map(guarantees.map((g) => [g.id, g]));
 
 /** id -> the feature files serving it */
 const serving = new Map();
@@ -167,30 +163,19 @@ const serving = new Map();
 const naming = new Map();
 const add = (map, id, path) => map.set(id, [...(map.get(id) ?? []), path]);
 
-// feature -> workflow / guarantee
+// feature -> workflow
 for (const feature of features) {
   const flows = tagValues(feature.tags, 'workflow');
-  const gtees = tagValues(feature.tags, 'guarantee');
 
-  if (flows.length + gtees.length === 0) {
+  if (flows.length === 0) {
     errors.push(
-      `${feature.path}: names no @workflow: or @guarantee: — every feature must say what it serves ` +
-        `(the ids are in specs/workflows/ and specs/spec.md)`,
+      `${feature.path}: names no @workflow: — every feature must say what it serves ` +
+        `(the ids are in specs/workflows/)`,
     );
   }
   for (const id of flows) {
     if (!workflowsById.has(id)) {
       errors.push(`${feature.path}: names workflow "${id}", which no file in specs/workflows/ declares`);
-      continue;
-    }
-    add(serving, id, feature.path);
-  }
-  for (const id of gtees) {
-    if (!guaranteesById.has(id)) {
-      errors.push(
-        `${feature.path}: names guarantee "${id}", which specs/spec.md does not declare ` +
-          `under "What it must always be"`,
-      );
       continue;
     }
     add(serving, id, feature.path);
@@ -270,22 +255,6 @@ for (const persona of personas) {
   }
 }
 
-// guarantee -> feature
-for (const guarantee of guarantees) {
-  const served = serving.has(guarantee.id);
-  if (guarantee.planned && served) {
-    errors.push(
-      `${guarantee.path}:${guarantee.line}: guarantee "${guarantee.id}" is tagged @planned but a feature asserts it — drop the tag`,
-    );
-  }
-  if (!guarantee.planned && !served) {
-    errors.push(
-      `${guarantee.path}:${guarantee.line}: guarantee "${guarantee.id}" is asserted by no feature — ` +
-        `tag one @guarantee:${guarantee.id}, or tag this bullet @planned to say so out loud`,
-    );
-  }
-}
-
 // journey -> workflow
 for (const journey of journeys) {
   for (const id of workflowsNamedIn(journey.path)) {
@@ -331,16 +300,10 @@ for (const workflow of workflows) {
   console.log(`\n  ${mark} @workflow:${workflow.id} — ${workflow.personas.join(', ') || 'nobody'}`);
   for (const path of serving.get(workflow.id) ?? []) console.log(`      ${path}`);
 }
-for (const guarantee of guarantees) {
-  const mark = guarantee.planned ? '·' : '✓';
-  console.log(`\n  ${mark} @guarantee:${guarantee.id}${guarantee.planned ? ' — planned, nothing asserts it' : ''}`);
-  for (const path of serving.get(guarantee.id) ?? []) console.log(`      ${path}`);
-}
 console.log(`\n${'─'.repeat(64)}`);
 console.log(
-  `  ${workflows.length} workflows · ${guarantees.filter((g) => !g.planned).length}/${guarantees.length} guarantees asserted · ` +
-    `${personas.filter((p) => !p.retired).length} live of ${personas.length} personas · ` +
-    `${journeys.length} journey(s) · ${workflowFiles.length} walkthroughs`,
+  `  ${workflows.length} workflows · ${personas.filter((p) => !p.retired).length} live of ${personas.length} personas · ` +
+    `${journeys.length} journey(s)`,
 );
 
 for (const warning of warnings) console.log(`  warning: ${warning}`);

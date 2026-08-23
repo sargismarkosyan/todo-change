@@ -1,4 +1,4 @@
-@feature:look-paper @guarantee:readable-while-cooking
+@feature:look-paper @workflow:find-a-recipe
 Feature: Paper, ink, and a second voice
 
   The app looks like a book somebody has actually cooked from: a grained paper

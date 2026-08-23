@@ -1,13 +1,13 @@
 ---
 name: refine-workflows
-description: Refine specs/workflows/ and the guarantee ids in specs/spec.md — the bounded attempts the app is built out of. Use when the workflow list no longer matches what anyone actually attempts: a workflow that is really two, a workflow that is really a guarantee, one nothing implements or nothing walks, one to add, split, retire or re-cut, or a guarantee to declare. Also when `npm run trace` reports a workflow orphan. Writes the workflow files and a numbered change spec, confirms the diff on its own, and never implements.
+description: Refine specs/workflows/ — the bounded attempts the app is built out of. Use when the workflow list no longer matches what anyone actually attempts: a workflow that is really two, a workflow that is really a guarantee, one nothing implements or nothing walks, one to add, split, retire or re-cut. Also when `npm run trace` reports a workflow orphan. Writes the workflow files and a numbered change spec, confirms the diff on its own, and never implements.
 ---
 
 # Refine the workflows
 
 `refine-spec` places a change **on** the map — which persona, which workflow,
 which step. That only works while the workflow list is true. This skill edits the
-list itself, and the guarantee ids that sit beside it.
+list itself.
 
 **Never touch `src/` or `tests/`.** Never edit what a Rule in `specs/features/`
 promises — retagging a feature with what it serves is workflow work, rewriting
@@ -22,7 +22,7 @@ both directions, so expect to hand work across; each is its own change.
 - `specs/workflows/README.md` — the definition every workflow is held against,
   and the map paragraph saying which of the six carry the value
 - every `specs/workflows/*.feature`, not just the one in question
-- `specs/spec.md` — *What it must always be*, the guarantee ids
+- `specs/spec.md` — *What it must always be*, the promises that hold everywhere
 - `npm run trace`, warnings included. It is the only thing here that has actually
   read the map.
 - `git log --oneline -5 -- specs/workflows/`, and the same for `specs/journeys/`.
@@ -48,13 +48,14 @@ the list lie about what people attempt?**
 stand at and say "done."** That is the whole test, and it is the one thing this
 skill exists to apply.
 
-- **No trigger and no end state → it is a guarantee.** An id in `spec.md` under
-  *What it must always be*, asserted inside every workflow, never a file of its
-  own. *"Look at it. Keep looking at it."* was the tell in 0018.
+- **No trigger and no end state → it is not a workflow.** It is something that
+  must always be true: prose in the product spec, asserted inside ordinary
+  features and inside every walkthrough, never a file of its own. *"Look at it.
+  Keep looking at it."* was the tell.
 - **Two triggers or two end states → it is two workflows.** *"This workflow
   half-finishes"* is a file telling you so out loud.
-- **A property holding in four workflows of six is not a guarantee**, it is a
-  feature of those four.
+- **A property holding in four workflows of six is not an always-claim**, it is
+  a feature of those four.
 - **A category is not an attempt.** "Tidy" held six unrelated features because
   nobody could fail to file something under it.
 
@@ -66,11 +67,10 @@ purpose and the journey is descriptive; do not let them collapse into each other
 
 | | |
 |---|---|
-| every feature names a live workflow or guarantee | error |
+| every feature names a live workflow | error |
 | every workflow is claimed by a feature | error |
 | every workflow names a live persona | error |
 | every workflow is walked by a test in `tests/workflows/` | error |
-| every guarantee is claimed by a feature, or is `@planned` | error |
 | a journey naming a workflow that does not exist | error |
 | a workflow naming no journey | warning |
 
@@ -88,8 +88,7 @@ one. Three bite this skill in particular:
 
 ## 4. Shrink it
 
-- Re-cutting the workflows and declaring a guarantee are two changes. Write the
-  first.
+- Re-cutting the workflows and retiring one are two changes. Write the first.
 - **Deleting beats shelving.** Since [0019](../../../specs/changes/0019-git-remembers.md)
   a dropped workflow leaves the tree: the file goes, and the change spec that
   dropped it is where somebody reads what it was and why it went. A file kept
@@ -98,7 +97,7 @@ one. Three bite this skill in particular:
 
 ## 5. Write it, check, hand back
 
-The workflow files and `spec.md`, then a numbered change spec at
+The workflow files, then a numbered change spec at
 `specs/changes/NNNN-<slug>.md` from `TEMPLATE.md`, one past the highest. Feature
 *retagging* needed to keep `trace` green belongs in the same commit; nothing else
 in `specs/features/` moves.

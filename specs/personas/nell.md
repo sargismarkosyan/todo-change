@@ -15,7 +15,7 @@ the drawer they are in now, and have them still be there next year.
 
 **Underneath it.** *Some of these exist nowhere else.* The card is the only copy,
 the phone call is not coming again, and March will not be improvised twice. That
-is why [`@guarantee:survives-return`](../spec.md) outranks every workflow in
+is why [*Trustworthy*](../spec.md) outranks every workflow in
 [`../workflows/`](../workflows/README.md): a version that loses one recipe has
 failed in a way no amount of the rest makes up for.
 

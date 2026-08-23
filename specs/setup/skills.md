@@ -10,7 +10,7 @@ the ones the process depends on.
 |---|---|---|
 | [`feedback`](#feedback) | GitHub issues | the human reports something from using the app |
 | [`refine-spec`](#refine-spec) | `specs/features/`, `specs/changes/` | a request to build, change or fix something |
-| [`refine-workflows`](#refine-workflows) | `specs/workflows/`, the guarantee ids | the list of attempts no longer matches what is attempted |
+| [`refine-workflows`](#refine-workflows) | `specs/workflows/` | the list of attempts no longer matches what is attempted |
 | [`refine-journeys`](#refine-journeys) | `specs/journeys/` | the arc has fallen behind the workflows under it |
 | [`refine-personas`](#refine-personas) | `specs/personas/` | who this is for, or is not for, changes |
 
@@ -92,9 +92,8 @@ solution in search of a problem.
 `.claude/skills/refine-workflows/SKILL.md`
 
 **Fires when** the workflow list no longer matches what anyone attempts: a
-workflow that is really two, one that is really a guarantee, one nothing
-implements or nothing walks, one to add, split, retire or re-cut, or a guarantee
-to declare in `spec.md`.
+workflow that is really two, one that is really not a workflow at all, one nothing
+implements or nothing walks, one to add, split, retire or re-cut.
 
 **The premise.** `refine-spec` places a change *on* the map — which persona,
 which workflow, which step. That only works while the list is true. Version 0018
@@ -108,7 +107,7 @@ those are the only things that have actually read the map. Finds the drift — w
 the file claims, what is true, how many features sit under each workflow — and
 says whether it is drift or a decision. Then holds each candidate against the one
 definition (**a trigger, some steps, an end state you can stand at**): no trigger
-and no end state makes it a guarantee, two end states make it two workflows, a
+and no end state means it is not a workflow at all, two end states make it two workflows, a
 category is not an attempt. Updates the evaluative map paragraph in
 `workflows/README.md` alongside the files. Deletes rather than shelves: since
 [0019](../changes/0019-git-remembers.md) a dropped workflow leaves the tree, and

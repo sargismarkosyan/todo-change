@@ -1,4 +1,4 @@
-@feature:storage-persistence @guarantee:survives-return
+@feature:storage-persistence @workflow:name-a-recipe @workflow:find-a-recipe
 Feature: Recipes survive a reload
 
   There is no server. localStorage is the only copy of the data, so anything the

@@ -212,7 +212,7 @@ rule ids: *"An id is a handle, not a description; churning twenty of them to
 match new wording would have been the largest orphaning risk in the change, for
 no gain."*
 
-**`features/guarantees/` is a folder of features, not of guarantees**, and the
+**`features/always/` is a folder of features, not of guarantees**, and the
 distinction is the one the issue drew when it dropped `workflows/guarantees/`.
 These two files are ordinary feature files with ordinary rules and ordinary
 tests; what they have in common is that their subject is the whole page rather
@@ -386,7 +386,7 @@ The screenshot pass, by hand. There is no screenshot — nothing on screen chang
 4. **No line of the app changed.** `git diff main -- src/ index.html vendor/`
    comes back as six one-line comment edits in `src/app.mjs` and one link in
    `src/fonts/README.md`, all of them paths this change moved — `persona.md` →
-   `personas/nell.md`, `features/look/` → `features/guarantees/`. Nothing else:
+   `personas/nell.md`, `features/look/` → `features/always/`. Nothing else:
    no statement, no selector, no markup.
 
    **This is a correction to what this spec said before it was approved**, which

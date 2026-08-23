@@ -56,11 +56,10 @@ serves the job better is the most valuable thing this skill produces.
   workflow in `specs/workflows/` is either serving something undocumented (add or
   edit a workflow as part of the change) or serving nobody.
 
-  **Or it serves a guarantee rather than a workflow.** A property every workflow
-  holds — instant, survives a return, readable while cooking, nothing is
-  finished, within reach — has no trigger and no end state. The ids are in
-  `specs/spec.md` under *What it must always be*, and a feature carries
-  `@guarantee:<id>` instead of `@workflow:<id>`. Do not invent a workflow for one.
+  **Or it holds everywhere rather than in one attempt.** Instant, survives a
+  return, readable while cooking, nothing is finished, within reach: those are
+  prose in `specs/spec.md` under *What it must always be*. A feature asserting one
+  still names the workflow it sits in — there is no second kind of tag.
 
   **Or it honestly serves neither**, which a technical change often does. That is
   a documented case, not an escape hatch — see
@@ -69,7 +68,7 @@ serves the job better is the most valuable thing this skill produces.
   a workflow to fill the box.
 
   Whatever it is, `npm run trace` will check it: every feature must name a live
-  workflow or guarantee, every workflow must be claimed by a feature and walked by
+  workflow, every workflow must be claimed by a feature and walked by
   a test in `tests/workflows/`, every persona must be named by a workflow or
   tagged `@retired`.
 - **Did that just change `specs/workflows/` or `specs/personas/`?** Then stop treating it
@@ -79,7 +78,7 @@ serves the job better is the most valuable thing this skill produces.
   own, before the spec is — see the hand-back.
 
   **If it is bigger than a line, it is not this skill's work at all.** Re-cutting
-  the workflows or declaring a guarantee is `refine-workflows`; adding, amending
+  the workflows is `refine-workflows`; adding, amending
   or retiring a persona is `refine-personas`; a journey that no longer matches
   what is under it is `refine-journeys`. Each is its own change and its own
   version — hand it over, and come back to this spec once it has landed.
@@ -209,7 +208,7 @@ reader reviews one thing in this round, it is this**, and the two questions must
 not be merged into one for tidiness.
 
 A rewrite is not the only way this fires. Adding a workflow, retiring one,
-adding a persona, adding a guarantee id to `spec.md`'s always-list, or amending a
+adding a persona, amending `spec.md`'s always-list, or amending a
 persona boundary all count. Adding a `@workflow:` tag to a feature does not — the
 gate checks that one, and it is a claim about the feature rather than about the
 workflow.
