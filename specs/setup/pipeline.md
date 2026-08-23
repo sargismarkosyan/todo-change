@@ -87,7 +87,7 @@ journey   →  workflow               no dangling reference
 | a workflow claimed by no feature | Specced and never built. Tag a feature, or tag the workflow `@planned`. |
 | a workflow walked by no test | Its `Example:` blocks are a costume. Write the walkthrough in `tests/workflows/`. |
 | a workflow naming no live `@persona:` | A workflow for nobody, or one pointing only at a `@retired` persona. |
-| a persona named by no workflow | Nobody does anything as them. Give them a workflow, or tag the file `@retired` — which is what keeps Rowan in the repo. |
+| a persona named by no workflow | Nobody does anything as them. Give them a workflow, or tag the file `@retired` — which is for a persona no workflow names *yet*, not a shelf. |
 | a guarantee asserted by no feature | The product spec claims something always true that nothing checks. Tag a feature, or tag the bullet `@planned` to say so out loud. |
 | a `@planned` workflow or guarantee that *is* claimed | Same as a `@planned` Rule with a test: the tag should have come off. |
 | a journey naming a workflow that does not exist | A dangling reference is factually wrong, not a judgment call. |
