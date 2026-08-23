@@ -1,4 +1,4 @@
-@workflow:name-a-recipe @persona:nell @persona:theo @journey:keeping-what-you-cook
+@workflow:name-a-recipe @persona:nell @persona:theo @journey:getting-tonights-dinner-made
 Feature: Name a recipe
 
   When someone is reading a recipe out down the phone, or the thing in the oven

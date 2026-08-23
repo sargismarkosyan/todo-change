@@ -1,4 +1,4 @@
-@workflow:organise-the-books @persona:nell @journey:keeping-what-you-cook
+@workflow:organise-the-books @persona:nell
 Feature: Organise the books
 
   When there are enough books that the menu no longer reads at a glance, or one
