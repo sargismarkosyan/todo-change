@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadFeatures, loadWorkflows } from './gherkin.mjs';
+import { loadFeatures, loadTagged, loadWorkflows } from './gherkin.mjs';
 
 const BASE_REF = process.env.BASE_REF || 'main';
 const LCOV_FILE = 'coverage/lcov.info';
@@ -23,26 +23,26 @@ const THRESHOLD = 95;
 const git = (args, cwd = '.') =>
   execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
-/** Every *.test.mjs under `dir`, split by kind. */
-function countTests(root) {
-  const found = [];
+/** Rule ids claimed by the behaviour tests, via `rule('some-id', ...)`. */
+function rulesUnderTest(root) {
+  const ids = new Set();
   const walk = (current) => {
     for (const entry of readdirSync(current).sort()) {
       const full = join(current, entry);
-      if (statSync(full).isDirectory()) walk(full);
-      else if (entry.endsWith('.test.mjs')) found.push(full);
+      if (statSync(full).isDirectory()) {
+        if (entry !== 'unit' && entry !== 'support') walk(full);
+      } else if (entry.endsWith('.test.mjs')) {
+        const source = readFileSync(full, 'utf8');
+        for (const m of source.matchAll(/\brule\(\s*['"]([^'"]+)['"]/g)) ids.add(m[1]);
+      }
     }
   };
   try {
     walk(root);
   } catch {
-    return { behaviour: 0, unit: 0, walkthroughs: 0 };
+    /* no tests folder is a reportable state, not a crash */
   }
-  return {
-    behaviour: found.filter((f) => f.includes(`${join('tests', 'behaviour')}`)).length,
-    unit: found.filter((f) => f.includes(`${join('tests', 'unit')}`)).length,
-    walkthroughs: found.filter((f) => f.includes(`${join('tests', 'workflows')}`)).length,
-  };
+  return ids;
 }
 
 /** The numbers this report is about, for one checkout. */
@@ -50,12 +50,18 @@ function measure(root) {
   const { features, rulesById } = loadFeatures(join(root, 'specs', 'features'));
   const rules = [...rulesById.values()];
   const { workflows } = loadWorkflows(join(root, 'specs', 'workflows'));
+  const { docs: personas } = loadTagged(join(root, 'specs', 'personas'), 'persona');
+  const { docs: journeys } = loadTagged(join(root, 'specs', 'journeys'), 'journey');
+  const live = rules.filter((r) => !r.planned);
+  const tested = rulesUnderTest(join(root, 'tests'));
   return {
     features: features.length,
-    live: rules.filter((r) => !r.planned).length,
+    live: live.length,
+    liveTested: live.filter((r) => tested.has(r.id)).length,
     planned: rules.filter((r) => r.planned),
     workflows: workflows.length,
-    ...countTests(join(root, 'tests')),
+    personas: personas.filter((p) => !p.retired).length,
+    journeys: journeys.length,
   };
 }
 
@@ -110,13 +116,12 @@ withBaseline((base) => {
   out.push(`| | \`${BASE_REF}\` | this branch | |`);
   out.push('| --- | ---: | ---: | :--- |');
   const rows = [
+    ['Personas', base?.personas, now.personas],
+    ['Journeys', base?.journeys, now.journeys],
+    ['Workflows', base?.workflows, now.workflows],
+    ['Feature files', base?.features, now.features],
     ['Live rules', base?.live, now.live],
     ['Planned rules', base?.planned.length, now.planned.length],
-    ['Feature files', base?.features, now.features],
-    ['Workflows', base?.workflows, now.workflows],
-    ['Behaviour test files', base?.behaviour, now.behaviour],
-    ['Workflow tests', base?.walkthroughs, now.walkthroughs],
-    ['Unit test files', base?.unit, now.unit],
   ];
   for (const [label, before, after] of rows) {
     out.push(`| ${label} | ${before ?? '–'} | ${after} | ${delta(before, after)} |`);
@@ -126,12 +131,6 @@ withBaseline((base) => {
     out.push(`> Could not read \`${BASE_REF}\` to compare against; showing this branch only.`, '');
   }
 });
-
-out.push(
-  `All ${now.live} live rules are traced to a test — the traceability gate passed, ` +
-    'which is exactly what that means.',
-  '',
-);
 
 if (now.planned.length > 0) {
   out.push('### Specced but not built', '');
@@ -145,16 +144,21 @@ if (now.planned.length > 0) {
 }
 
 const cov = coverage(LCOV_FILE);
+const specPct = now.live === 0 ? 100 : (now.liveTested / now.live) * 100;
 out.push('## Coverage', '');
+out.push('| | % | hit / total |', '| --- | ---: | ---: |');
+out.push(
+  `| Live rules reached by a behaviour test | ${specPct.toFixed(2)}${specPct >= 100 ? '' : ' ⚠️'} ` +
+    `| ${now.liveTested} / ${now.live} |`,
+);
 if (cov) {
-  out.push('| | % | hit / total |', '| --- | ---: | ---: |');
   for (const [label, { hit, found, pct }] of Object.entries(cov)) {
     const mark = pct + 1e-9 >= THRESHOLD ? '' : ' ⚠️';
     out.push(`| ${label} | ${pct.toFixed(2)}${mark} | ${hit} / ${found} |`);
   }
-  out.push('', `Gate is ${THRESHOLD}% on all three.`, '');
+  out.push('', `Rules must be at 100% — the traceability gate fails otherwise. Code is gated at ${THRESHOLD}%.`, '');
 } else {
-  out.push(`No coverage data at \`${LCOV_FILE}\`.`, '');
+  out.push('', `No coverage data at \`${LCOV_FILE}\`.`, '');
 }
 
 out.push('<sub>Posted by `tools/report.mjs`. Reporting only — it cannot fail a build.</sub>');
