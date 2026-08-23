@@ -18,6 +18,7 @@ import { loadFeatures, loadTagged, loadWorkflows } from './gherkin.mjs';
 
 const BASE_REF = process.env.BASE_REF || 'main';
 const LCOV_FILE = 'coverage/lcov.info';
+const SPEC_LCOV_FILE = 'coverage/spec-bound.info';
 const THRESHOLD = 95;
 
 const git = (args, cwd = '.') =>
@@ -151,14 +152,31 @@ out.push(
   `| Live rules reached by a behaviour test | ${specPct.toFixed(2)}${specPct >= 100 ? '' : ' ⚠️'} ` +
     `| ${now.liveTested} / ${now.live} |`,
 );
+const specCov = coverage(SPEC_LCOV_FILE);
+if (specCov) {
+  for (const [label, { hit, found, pct }] of Object.entries(specCov)) {
+    const mark = pct + 1e-9 >= THRESHOLD ? '' : ' ⚠️';
+    out.push(`| ${label}, behaviour tests only | ${pct.toFixed(2)}${mark} | ${hit} / ${found} |`);
+  }
+}
 if (cov) {
   for (const [label, { hit, found, pct }] of Object.entries(cov)) {
     const mark = pct + 1e-9 >= THRESHOLD ? '' : ' ⚠️';
-    out.push(`| ${label} | ${pct.toFixed(2)}${mark} | ${hit} / ${found} |`);
+    out.push(`| ${label}, every test | ${pct.toFixed(2)}${mark} | ${hit} / ${found} |`);
   }
-  out.push('', `Rules must be at 100% — the traceability gate fails otherwise. Code is gated at ${THRESHOLD}%.`, '');
+}
+out.push('');
+if (specCov && cov) {
+  out.push(
+    `**${THRESHOLD}% is the bar for the behaviour-tests-only rows.** The gate today runs on ` +
+      'every test together, so the gap between the two pairs of rows is what the unit tests ' +
+      'are carrying — code nobody wrote a Rule for.',
+    '',
+  );
+} else if (cov) {
+  out.push(`Gate is ${THRESHOLD}%.`, '');
 } else {
-  out.push('', `No coverage data at \`${LCOV_FILE}\`.`, '');
+  out.push(`No coverage data at \`${LCOV_FILE}\`.`, '');
 }
 
 out.push('<sub>Posted by `tools/report.mjs`. Reporting only — it cannot fail a build.</sub>');
