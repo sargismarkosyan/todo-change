@@ -1,6 +1,6 @@
 ---
 name: refine-personas
-description: Refine specs/personas/ — who the app is for, and who it is explicitly not for. Use when a persona needs adding, amending or retiring, when a boundary in a persona file ("not for someone who…") is what a change actually turns on, when a persona is named by no workflow, or when the human testing the repo is being mistaken for the person it is built for. Also when a persona file needs auditing line by line against what a design persona is allowed to contain, or when `npm run trace` reports a persona orphan. Writes the persona and a numbered change spec, confirms the diff on its own, and never implements.
+description: Refine specs/personas/ — who the app is for, and who it is explicitly not for. Use when a persona needs adding, amending or retiring, when a boundary in a persona file ("not for someone who…") is what a change actually turns on, when a persona is named by no workflow, or when the human testing the repo is being mistaken for the person it is built for. Also when a persona file needs auditing line by line against what a design persona is allowed to contain, or when `npm run trace` reports a persona orphan. Runs as an interview — asks, plays its reading back, and only then writes the persona and a numbered change spec, confirms the diff on its own, and never implements.
 ---
 
 # Refine the personas
@@ -18,7 +18,7 @@ Workflows are [`refine-workflows`](../refine-workflows/SKILL.md); journeys are
 ## The one thing this skill refuses
 
 **A persona written to make a wanted feature legal.** It arrives looking
-reasonable — a change does not fit Nell, so the persona grows a sentence, or a
+reasonable — a change does not fit the persona, so the persona grows a sentence, or a
 second persona appears who happens to want exactly the thing on the table.
 
 The tell is order of arrival: the feature existed before the person did. When
@@ -38,23 +38,52 @@ them.
 - `specs/spec.md` — the product boundaries, which are the other half of "not for"
 - `npm run trace`, and `git log --oneline -5 -- specs/personas/`
 
-## 1. Find what changed about who this is for
+## 1. Interview the only person who knows
 
-- **What does the file claim?** Both halves: who they are, and the *"not for
-  someone who…"* boundary. The second half does more work than the first.
-- **What is actually true?** From the workflows written for them and from what
-  the human reports doing with the app.
-- **Is the boundary still where it was drawn?** Amending one is a bigger change
-  than adding a paragraph of colour, and it is the edit most likely to be
-  mistaken for tidying. Nothing else in the repo lets a whole class of features
-  in or out in one line.
-- **Is anybody citing it?** `grep -rli "nell\|persona" specs/changes/ | tail -5`.
-  A persona the recent change specs never turn on has stopped being a design tool
-  and become scenery — the most common way these fail. That is a reason to cut it
-  back to what is load-bearing, never a reason to add to it.
-- **Drift or decision?** Drift is a description that has fallen behind the person
-  actually using it. A decision moves who the product is built for — 0004 retired
-  Rowan and took five workflows with it.
+**Nobody here has met the person the product is for.** Every fact about them
+comes from whoever has, and a fact nobody gave you is one you invented — which is
+the failure this whole layer exists to prevent. So this skill opens by asking,
+not by editing.
+
+- **Ask in rounds of three or four.** Each question carries your recommendation
+  and one line on what a different answer would change. A question whose answers
+  all produce the same persona is not worth asking: that is a survey, and this is
+  a design interview.
+- **Ask about behaviour, never about preference.** *"What did you do the last
+  time that happened?"* moves the product. *"Would you like a field for that?"*
+  is a feature request wearing an interview's clothes, and it will be answered
+  yes.
+- **A question about mechanism is not a persona question.** Undo, versions,
+  fields, side-by-side, a button — those belong to `refine-spec` and the person
+  answering will rightly say so. Ask what he *does* when a change turns out to be
+  wrong; what the product does about it is somebody else's question.
+- **Never put a fact in the question that was not given to you.** A question
+  built on an assumed circumstance comes back confirming the *mechanism* and
+  carries the assumption in behind it, where it then reads as evidence. Ask the
+  premise on its own first. If you catch yourself having skipped it, the finding
+  is yours rather than theirs, and it goes in the open questions rather than in
+  the file.
+- **Follow the collisions first.** One new fact that contradicts the file, a
+  workflow, or a boundary in `spec.md` is worth four that confirm it. Say the
+  collision out loud when you hit it — the person answering usually does not know
+  that the sentence they just said rules a feature in or out.
+- **Play your reading back before writing anything.** One short paragraph: here
+  is what I think these facts mean for the product. The raw answers are not the
+  persona — the persona is what you concluded from them, and the human is the
+  only one who can tell you the conclusion is wrong.
+- **Ask again when the answer opens something.** One round is a rule of thumb,
+  not a limit; three rounds of four beats a guess. Stop when the answers stop
+  moving the file.
+- **The transcript does not go in the file.** A persona holds conclusions; one
+  that reads like an interview log has stopped being a design tool. The answers
+  themselves belong in the change spec.
+
+**When nobody has said anything new**, the same skill runs as an audit instead:
+what does the file claim, what is actually true from the workflows and the app,
+is anybody citing it (grep the recent change specs for its name — a persona they
+never turn on has become scenery), and is what you found drift or a decision.
+Drift is a description that fell behind the person; a decision moves who the
+product is built for.
 
 ## 2. Hold every line to a test
 
@@ -66,19 +95,27 @@ table — that is what makes this a refinement skill rather than an editing one.
   refuse. A detail that changes no decision in the product is decoration, and
   decoration is what gets quoted back three versions later as though it were
   evidence.
-- **End goals and experience goals, never life goals.** *"Wants the recipe open
-  in front of them in three seconds"* is a goal this product can serve. *"Wants
-  to be a better cook"* belongs to nobody and can be used to argue for anything.
+- **End goals and experience goals, never life goals.** *"Wants it in front of
+  them in three seconds"* is a goal a product can serve. *"Wants to be better at
+  this"* belongs to nobody and can be used to argue for anything.
 - **No demographic doing argumentative work.** Age, household, job — if a
   sentence's force comes from one of those rather than from what the person does,
   it is a guess wearing a fact's clothes. The colour in a persona is there to
   make them memorable; it never wins an argument, and a spec that leans on it has
   found nothing.
-- **Say which kind of persona this is.** Nell is a **lightweight** one: no
-  research, one tester's reports, written up by an agent. That is a legitimate
-  type and the file should say so out loud. A proto-persona quietly read as a
-  researched one is the failure this repo is most exposed to, because nothing
-  here has ever met a second user.
+- **Say which kind of persona this is — in one line.** Lightweight, qualitative,
+  statistical; it is lightweight until somebody has interviewed the real users.
+  That line earns its place only by telling the reader what to do when the file
+  does not answer — *ask, do not extrapolate*. Anything longer is provenance, and
+  provenance belongs in the change spec that gathered it.
+- **No requirements, anywhere in it.** A persona holds three things: the
+  **problem**, the **habits**, the **desires** — what he struggles with, what he
+  actually does, what he wants to be true afterwards. The moment a line says what
+  the *product* must or must not do, it is a requirement wearing a persona's
+  voice. *"He asks a model to scale it"* is a habit and belongs here. *"The app
+  does the arithmetic"* is a requirement and belongs in `spec.md`. The
+  second kind is what makes a persona unfalsifiable: nobody can go back to a
+  person and check it.
 - **The persona is not the job.** Who they are, and what they will not tolerate,
   lives here. What they are attempting lives in `specs/workflows/`. The job
   behind a particular request is `refine-spec`'s. A persona file that starts
@@ -93,7 +130,7 @@ table — that is what makes this a refinement skill rather than an editing one.
 
 The human testing this repo has no file here **on purpose**: a `@persona:` tag
 would let a workflow be written for them. They paste odd input, open devtools and
-corrupt `localStorage`; Nell does none of that.
+corrupt storage by hand; the person the product is for does none of that.
 
 What the tester *finds* is real — a crash is a crash. What the tester *wants*
 gets checked against the persona before it becomes a spec. If a request would be
@@ -121,10 +158,9 @@ A spec commit that leaves `trace` red is not a spec commit.
 ## 5. Delete, do not shelve
 
 A persona the product has stopped being for is **deleted**, file and README row
-together. Since [0019](../../../specs/changes/0019-git-remembers.md) that is the
-rule: git holds what was dropped, the change spec holds why, and a file left in
-the tree to be ignored is read as current by everyone who was not there when it
-was shelved.
+together. Git holds what was dropped and the change spec holds why, so a file
+left in the tree to be ignored is read as current by everyone who was not there
+when it was shelved.
 
 `@retired` stays in the tagging for the one honest use of it — a persona no
 workflow names *yet*, mid-transition, for a version. If the tag is still on when

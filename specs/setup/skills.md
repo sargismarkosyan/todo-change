@@ -167,8 +167,17 @@ edited most casually. Every workflow is written for somebody in this folder and
 every feature is downstream of a workflow, so a sentence added to a boundary lets
 a whole class of features in or out.
 
-**What it does.** Reads both halves of the file — who they are, and who they are
-not — and asks whether the boundary is still where it was drawn. Then holds the
+**What it does.** Runs as an **interview** first: nobody in this repo has met
+Nell, so every fact comes from the human and a fact nobody gave is one that was
+invented. It asks in rounds of three or four, each question carrying a
+recommendation and one line on what a different answer would change; it asks
+about behaviour rather than preference, chases the answers that collide with a
+documented boundary before the ones that confirm it, and plays its reading back
+in a paragraph before writing anything. The transcript stays in the change spec —
+the persona file holds only what was concluded. With nothing new said, it runs as
+an audit instead: what the file claims, what is true, who is citing it, and
+whether that is drift or a decision. Either way it asks whether the boundary is
+still where it was drawn. Then holds the
 file to the design-persona rules line by line: behaviour rather than biography,
 end and experience goals rather than life goals, no demographic doing
 argumentative work, and the persona's *type* declared out loud — Nell is a

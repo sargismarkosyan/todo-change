@@ -1,4 +1,4 @@
-@workflow:find-a-recipe @persona:nell @journey:keeping-what-you-cook
+@workflow:find-a-recipe @persona:nell @persona:theo @journey:keeping-what-you-cook
 Feature: Find a recipe
 
   When I am at the fridge deciding what to make, or I want one particular
