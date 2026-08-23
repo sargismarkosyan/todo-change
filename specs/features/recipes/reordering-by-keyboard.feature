@@ -1,4 +1,4 @@
-@feature:recipe-reordering-keyboard @workflow:correct-a-line
+@feature:recipe-reordering-keyboard @workflow:cook-and-correct
 Feature: Moving a line without a mouse
 
   Dragging is one way to hold a line, not the only one. The same handle takes

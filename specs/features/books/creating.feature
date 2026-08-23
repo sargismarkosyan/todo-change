@@ -1,4 +1,4 @@
-@feature:book-creating @workflow:organise-the-books
+@feature:book-creating @workflow:get-something-to-cook
 Feature: Starting a new book
 
   A book is made by naming it, and it opens straight away — so the reason it was

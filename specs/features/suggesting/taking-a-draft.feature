@@ -1,4 +1,4 @@
-@feature:suggesting-taking @workflow:fill-a-recipe-in
+@feature:suggesting-taking @workflow:get-something-to-cook
 Feature: Taking the draft
 
   A draft is taken a line at a time, which is the guarantee the whole feature

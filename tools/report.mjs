@@ -14,35 +14,41 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { loadFeatures, loadWorkflows } from './gherkin.mjs';
+import { loadFeatures, loadTagged, loadWorkflows } from './gherkin.mjs';
 
 const BASE_REF = process.env.BASE_REF || 'main';
 const LCOV_FILE = 'coverage/lcov.info';
+const SPEC_LCOV_FILE = 'coverage/spec-bound.info';
 const THRESHOLD = 95;
+// The behaviour tests are held lower on purpose. They reach every line and
+// nearly every function, but the last few branches are defensive guards no Rule
+// describes — and writing tests for those is the coverage filler the pipeline
+// exists to reject.
+const SPEC_THRESHOLD = 90;
 
 const git = (args, cwd = '.') =>
   execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
-/** Every *.test.mjs under `dir`, split by kind. */
-function countTests(root) {
-  const found = [];
+/** Rule ids claimed by the behaviour tests, via `rule('some-id', ...)`. */
+function rulesUnderTest(root) {
+  const ids = new Set();
   const walk = (current) => {
     for (const entry of readdirSync(current).sort()) {
       const full = join(current, entry);
-      if (statSync(full).isDirectory()) walk(full);
-      else if (entry.endsWith('.test.mjs')) found.push(full);
+      if (statSync(full).isDirectory()) {
+        if (entry !== 'unit' && entry !== 'support') walk(full);
+      } else if (entry.endsWith('.test.mjs')) {
+        const source = readFileSync(full, 'utf8');
+        for (const m of source.matchAll(/\brule\(\s*['"]([^'"]+)['"]/g)) ids.add(m[1]);
+      }
     }
   };
   try {
     walk(root);
   } catch {
-    return { behaviour: 0, unit: 0, walkthroughs: 0 };
+    /* no tests folder is a reportable state, not a crash */
   }
-  return {
-    behaviour: found.filter((f) => f.includes(`${join('tests', 'behaviour')}`)).length,
-    unit: found.filter((f) => f.includes(`${join('tests', 'unit')}`)).length,
-    walkthroughs: found.filter((f) => f.includes(`${join('tests', 'workflows')}`)).length,
-  };
+  return ids;
 }
 
 /** The numbers this report is about, for one checkout. */
@@ -50,12 +56,18 @@ function measure(root) {
   const { features, rulesById } = loadFeatures(join(root, 'specs', 'features'));
   const rules = [...rulesById.values()];
   const { workflows } = loadWorkflows(join(root, 'specs', 'workflows'));
+  const { docs: personas } = loadTagged(join(root, 'specs', 'personas'), 'persona');
+  const { docs: journeys } = loadTagged(join(root, 'specs', 'journeys'), 'journey');
+  const live = rules.filter((r) => !r.planned);
+  const tested = rulesUnderTest(join(root, 'tests'));
   return {
     features: features.length,
-    live: rules.filter((r) => !r.planned).length,
+    live: live.length,
+    liveTested: live.filter((r) => tested.has(r.id)).length,
     planned: rules.filter((r) => r.planned),
     workflows: workflows.length,
-    ...countTests(join(root, 'tests')),
+    personas: personas.filter((p) => !p.retired).length,
+    journeys: journeys.length,
   };
 }
 
@@ -110,13 +122,12 @@ withBaseline((base) => {
   out.push(`| | \`${BASE_REF}\` | this branch | |`);
   out.push('| --- | ---: | ---: | :--- |');
   const rows = [
+    ['Personas', base?.personas, now.personas],
+    ['Journeys', base?.journeys, now.journeys],
+    ['Workflows', base?.workflows, now.workflows],
+    ['Feature files', base?.features, now.features],
     ['Live rules', base?.live, now.live],
     ['Planned rules', base?.planned.length, now.planned.length],
-    ['Feature files', base?.features, now.features],
-    ['Workflows', base?.workflows, now.workflows],
-    ['Behaviour test files', base?.behaviour, now.behaviour],
-    ['Workflow tests', base?.walkthroughs, now.walkthroughs],
-    ['Unit test files', base?.unit, now.unit],
   ];
   for (const [label, before, after] of rows) {
     out.push(`| ${label} | ${before ?? '–'} | ${after} | ${delta(before, after)} |`);
@@ -126,12 +137,6 @@ withBaseline((base) => {
     out.push(`> Could not read \`${BASE_REF}\` to compare against; showing this branch only.`, '');
   }
 });
-
-out.push(
-  `All ${now.live} live rules are traced to a test — the traceability gate passed, ` +
-    'which is exactly what that means.',
-  '',
-);
 
 if (now.planned.length > 0) {
   out.push('### Specced but not built', '');
@@ -145,14 +150,37 @@ if (now.planned.length > 0) {
 }
 
 const cov = coverage(LCOV_FILE);
+const specPct = now.live === 0 ? 100 : (now.liveTested / now.live) * 100;
 out.push('## Coverage', '');
+out.push('| | % | hit / total |', '| --- | ---: | ---: |');
+out.push(
+  `| Live rules reached by a behaviour test | ${specPct.toFixed(2)}${specPct >= 100 ? '' : ' ⚠️'} ` +
+    `| ${now.liveTested} / ${now.live} |`,
+);
+const specCov = coverage(SPEC_LCOV_FILE);
+if (specCov) {
+  for (const [label, { hit, found, pct }] of Object.entries(specCov)) {
+    const mark = pct + 1e-9 >= SPEC_THRESHOLD ? '' : ' ⚠️';
+    out.push(`| ${label}, behaviour tests only | ${pct.toFixed(2)}${mark} | ${hit} / ${found} |`);
+  }
+}
 if (cov) {
-  out.push('| | % | hit / total |', '| --- | ---: | ---: |');
   for (const [label, { hit, found, pct }] of Object.entries(cov)) {
     const mark = pct + 1e-9 >= THRESHOLD ? '' : ' ⚠️';
-    out.push(`| ${label} | ${pct.toFixed(2)}${mark} | ${hit} / ${found} |`);
+    out.push(`| ${label}, every test | ${pct.toFixed(2)}${mark} | ${hit} / ${found} |`);
   }
-  out.push('', `Gate is ${THRESHOLD}% on all three.`, '');
+}
+out.push('');
+if (specCov && cov) {
+  out.push(
+    `**${SPEC_THRESHOLD}% is the bar for the behaviour-tests-only rows, ${THRESHOLD}% for the rest.** ` +
+      'Those tests reach every line of the app; what they do not reach is a tail of defensive ' +
+      'branches no Rule describes, which is why they are held lower rather than padded to meet ' +
+      'the same number.',
+    '',
+  );
+} else if (cov) {
+  out.push(`Gate is ${THRESHOLD}%.`, '');
 } else {
   out.push(`No coverage data at \`${LCOV_FILE}\`.`, '');
 }

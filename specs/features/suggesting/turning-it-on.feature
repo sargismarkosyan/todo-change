@@ -1,4 +1,4 @@
-@feature:suggesting-offer @workflow:fill-a-recipe-in
+@feature:suggesting-offer @workflow:get-something-to-cook
 Feature: Being offered the AI, once
 
   It is offered rather than assumed. The model is a download measured in

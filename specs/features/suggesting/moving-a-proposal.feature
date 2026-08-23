@@ -1,4 +1,4 @@
-@feature:suggesting-moving @workflow:fill-a-recipe-in
+@feature:suggesting-moving @workflow:get-something-to-cook
 Feature: Moving a proposal
 
   A proposal is on the page but not in the book, and it is still a line you can

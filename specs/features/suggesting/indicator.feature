@@ -1,4 +1,4 @@
-@feature:suggesting-indicator @workflow:fill-a-recipe-in
+@feature:suggesting-indicator @workflow:get-something-to-cook
 Feature: Where the AI stands
 
   One line in the masthead saying whether the machine can help yet. It answers

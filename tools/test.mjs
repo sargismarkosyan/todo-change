@@ -14,6 +14,12 @@ const SOURCE_DIR = 'src';
 // Machine-readable coverage, for tools/report.mjs. The human-readable table
 // still goes to stdout; this is the same run, written twice.
 const LCOV_FILE = 'coverage/lcov.info';
+// The same measurement taken again with the unit tests left out, so the report
+// can say how much of the app the spec-bound tests reach on their own. Unit
+// tests are exempt from naming a Rule, which is exactly why they can quietly
+// carry coverage nothing asked for.
+const SPEC_LCOV_FILE = 'coverage/spec-bound.info';
+const SPEC_BOUND = ['tests/behaviour/*.test.mjs', 'tests/workflows/*.test.mjs'];
 
 function listModules(dir) {
   const found = [];
@@ -64,4 +70,21 @@ args.push(
 args.push('tests/**/*.test.mjs', ...process.argv.slice(2));
 
 const result = spawnSync(process.execPath, args, { stdio: 'inherit' });
+
+// Second pass, reporting only: never gated, never able to change the exit code.
+if (result.status === 0 && sources.length > 0) {
+  spawnSync(
+    process.execPath,
+    [
+      '--test',
+      '--experimental-test-coverage',
+      `--test-coverage-include=${SOURCE_DIR}/**`,
+      '--test-reporter=lcov',
+      `--test-reporter-destination=${SPEC_LCOV_FILE}`,
+      ...SPEC_BOUND,
+    ],
+    { stdio: ['ignore', 'ignore', 'ignore'] },
+  );
+}
+
 process.exit(result.status ?? 1);

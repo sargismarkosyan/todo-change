@@ -1,11 +1,11 @@
-// specs/workflows/fill-a-recipe-in.feature
+// specs/workflows/get-something-to-cook.feature
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { workflow } from '../support/covers.mjs';
 import { openAppWithContents, openStore, storedBooks, drafts, fakeModel } from '../support/app.mjs';
 
-workflow('fill-a-recipe-in', () => {
+workflow('get-something-to-cook', () => {
   test('a recipe stops being a name only', async () => {
     const app = await openAppWithContents('Apple cake');
 

@@ -1,4 +1,4 @@
-@feature:storage-books-migration @workflow:organise-the-books @workflow:find-a-recipe
+@feature:storage-books-migration @workflow:find-the-one-that-worked
 Feature: Lists saved before books existed
 
   Two keys came before this one. Version 0003 saved notepads of todos under

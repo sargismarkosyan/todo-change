@@ -1,4 +1,4 @@
-@feature:suggesting-drafting @workflow:fill-a-recipe-in
+@feature:suggesting-drafting @workflow:get-something-to-cook
 Feature: The AI drafting a recipe
 
   A recipe is written down in three seconds and then filled in one line at a

@@ -60,7 +60,7 @@ checked against, and the only layer the pipeline enforces.
 Folders group by area and may nest. **Keep files small — one behaviour per file,
 never one component.** A file describing "recipes" is too big; `writing.feature`,
 `reading.feature`, and `deleting.feature` are right, because they are the things
-Nell does.
+Theo does.
 
 Splitting by UI part instead — `recipe-card.feature`, `menu.feature` — looks
 tidier and is a trap. "A recipe row renders a delete button" is an implementation

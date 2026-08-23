@@ -35,7 +35,7 @@ setting, an "unfiled" book — this feature has cost more than it bought.
 Next to the title, showing the open book's name, and opening a short menu: the
 books to switch between, then making, renaming and deleting. It is a menu over
 the one page, not a screen to navigate to — the contents stays where it is
-behind it. `personas/nell.md` rules out reading a settings screen, and a popover that
+behind it. `personas/theo.md` rules out reading a settings screen, and a popover that
 is opened for two seconds and closed is not one.
 
 The name of the open book is on screen at all times, because a page of five
@@ -112,7 +112,7 @@ Deleting a book is the largest destructive action in this app. There is still no
 undo, so the protection is proportionality rather than ceremony:
 
 - **An empty book** is deleted immediately, with nothing asked. Nothing is at
-  stake, and asking would be the confirmation dialog `personas/nell.md` complains
+  stake, and asking would be the confirmation dialog `personas/theo.md` complains
   about.
 - **A book with recipes in it** is asked about once, and the question says how
   many recipes go with it. That number is the whole point of the question —

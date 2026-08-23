@@ -1,4 +1,4 @@
-@feature:recipe-writing @workflow:name-a-recipe
+@feature:recipe-writing @workflow:get-something-to-cook
 Feature: Writing a recipe down
 
   A recipe comes into existence as a name, typed into the box at the top and
