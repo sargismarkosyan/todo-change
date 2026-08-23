@@ -85,33 +85,3 @@ The old `Specs.` lists this replaces were hand-maintained, and by version 0017
 nine of thirty-five feature files were claimed by nobody while workflow 2 had
 absorbed eleven. Nothing reported it because nothing read the lists. See
 [change 0018](../changes/0018-what-it-serves.md).
-
-## What happened to the five
-
-Nell's five, written in [0004](../changes/0004-recipe-book.md) and replaced in
-0018. Three of them were not workflows.
-
-| The five | Became | |
-|---|---|---|
-| 1. Write it down | `name-a-recipe` **and** `fill-a-recipe-in` | Two attempts wearing one id. The file said so itself — *"this workflow half-finishes"* — and the second half had no name, which is why nine `suggesting/` files were orphans. |
-| 2. Browse | `find-a-recipe` | Same attempt, three entry points. It held eleven features because it was the only real "find something" bucket and absorbed everything adjacent. |
-| 3. Cook from it | `@guarantee:readable-while-cooking` | Never a workflow: no trigger, no end state. Held one feature file because there is nothing to put in a non-workflow. |
-| 4. Tidy | `correct-a-line`, `throw-something-out`, `organise-the-books` | A category, not an attempt. Held six unrelated features, of which correcting a line was a correctness fix filed next to deleting a book. |
-| 5. Return | `@guarantee:survives-return` | Never a workflow either — *"Open the app. Look."* Now asserted at the end of every workflow above. |
-
-## And the five before those
-
-Rowan's, from versions 0001–0003, retired by
-[change 0004](../changes/0004-recipe-book.md) along with the persona. Kept here
-because a workflow that was deliberately dropped is evidence, and one that
-quietly vanished is a bug.
-
-| Rowan's | Nell's | |
-|---|---|---|
-| 1. Capture | `name-a-recipe` | Same shape, same three seconds. The thing written is bigger, so the box that starts it matters more, not less. |
-| 2. Review | `find-a-recipe` | Was a dozen glances a day at what is left. Is now a deliberate read of a contents page. |
-| 3. Complete | — | **Gone.** Nothing is finished, so nothing is ticked. This is the change. |
-| 4. Prune | `throw-something-out` | Was daily hygiene against accumulation. Is now rare correction; nothing accumulates. |
-| 5. Return | `@guarantee:survives-return` | Unchanged in shape and more important, because the gap is months. |
-| — | `fill-a-recipe-in` | **New.** A todo was one line and complete. A recipe is not. |
-| — | `@guarantee:readable-while-cooking` | **New.** Reading something while doing something else. The old product never did this. |

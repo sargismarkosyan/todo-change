@@ -77,6 +77,12 @@ serves the job better is the most valuable thing this skill produces.
   a button is downstream of them, and the edit you just made is the larger of the
   two changes on the table however small the diff looks. It gets confirmed on its
   own, before the spec is — see the hand-back.
+
+  **If it is bigger than a line, it is not this skill's work at all.** Re-cutting
+  the workflows or declaring a guarantee is `refine-workflows`; adding, amending
+  or retiring a persona is `refine-personas`; a journey that no longer matches
+  what is under it is `refine-journeys`. Each is its own change and its own
+  version — hand it over, and come back to this spec once it has landed.
 - **Does it make writing a recipe down, or browsing, shorter or longer?** Adding
   a step to writing one down to serve a once-a-year need is the single most
   common bad trade here.

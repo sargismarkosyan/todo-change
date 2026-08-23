@@ -1,17 +1,32 @@
 # Project skills
 
-Two **process** skills live in `.claude/skills/`. They are the two halves of the
-loop that happen before any code is written: turning a report into issues, and
-turning a request into a spec. A repository may carry other skills of its own;
-these two are the ones the process depends on.
+Five **process** skills live in `.claude/skills/`. They are the parts of the loop
+that happen before any code is written: turning a report into issues, turning a
+request into a spec, and — one skill per folder — correcting the map that spec is
+written against. A repository may carry other skills of its own; these five are
+the ones the process depends on.
 
-Both are invocable as `/<name>` and both fire on their own when the conversation
-matches. **Neither writes application code.** That is deliberate — the moment a
-skill can both decide what to build and build it, the approval step in
-[process.md](process.md) stops existing.
+| Skill | Owns | Fires on |
+|---|---|---|
+| [`feedback`](#feedback) | GitHub issues | the human reports something from using the app |
+| [`refine-spec`](#refine-spec) | `specs/features/`, `specs/changes/` | a request to build, change or fix something |
+| [`refine-workflows`](#refine-workflows) | `specs/workflows/`, the guarantee ids | the list of attempts no longer matches what is attempted |
+| [`refine-journeys`](#refine-journeys) | `specs/journeys/` | the arc has fallen behind the workflows under it |
+| [`refine-personas`](#refine-personas) | `specs/personas/` | who this is for, or is not for, changes |
 
-A fresh session picks skills up automatically. If `/refine-spec` or `/feedback`
-is not offered, the session started before the file existed — restart it.
+The last three are separate because the layers are separate decisions, not
+because the work is unrelated — the gates bind them tightly enough that one edit
+routinely hands work to the next. **Each hand-off is its own change**, in its own
+version, and the ordering is forced by the gate: whichever edit would leave
+`npm run trace` red lands second.
+
+All five are invocable as `/<name>` and all five fire on their own when the
+conversation matches. **None of them writes application code.** That is
+deliberate — the moment a skill can both decide what to build and build it, the
+approval step in [process.md](process.md) stops existing.
+
+A fresh session picks skills up automatically. If one of them is not offered, the
+session started before the file existed — restart it.
 
 ---
 
@@ -69,6 +84,111 @@ tag — that happens in the implementing change.
 this is for*, *the job behind the request*, *why now*, and *the end value*,
 before it reaches what changes. A change spec that cannot fill those in is a
 solution in search of a problem.
+
+---
+
+## `refine-workflows`
+
+`.claude/skills/refine-workflows/SKILL.md`
+
+**Fires when** the workflow list no longer matches what anyone attempts: a
+workflow that is really two, one that is really a guarantee, one nothing
+implements or nothing walks, one to add, split, retire or re-cut, or a guarantee
+to declare in `spec.md`.
+
+**The premise.** `refine-spec` places a change *on* the map — which persona,
+which workflow, which step. That only works while the list is true. Version 0018
+is the evidence: nine of thirty-five feature files were claimed by nobody and one
+workflow had absorbed eleven, because the list had been maintained as a side
+effect of specs about other things for fourteen versions. Nothing was lying; the
+list had simply stopped being edited on purpose.
+
+**What it does.** Runs `npm run trace` and `git log` on the folder first, since
+those are the only things that have actually read the map. Finds the drift — what
+the file claims, what is true, how many features sit under each workflow — and
+says whether it is drift or a decision. Then holds each candidate against the one
+definition (**a trigger, some steps, an end state you can stand at**): no trigger
+and no end state makes it a guarantee, two end states make it two workflows, a
+category is not an attempt. Updates the evaluative map paragraph in
+`workflows/README.md` alongside the files. Deletes rather than shelves: since
+[0019](../changes/0019-git-remembers.md) a dropped workflow leaves the tree, and
+the change spec that dropped it is where it is explained.
+
+**Where it hands off.** A retirement that orphans a journey reference or a
+persona is the sibling skill's file and a separate change — theirs lands first.
+
+**What it never does.** Touch `src/` or `tests/`. Rewrite what a feature
+promises — retagging one with what it serves is workflow work; changing its
+contract is not. Rename a workflow id in place: `tests/workflows/` names those
+ids and is not the skill's to move, so the new id lands `@planned` and the
+implementing change carries the rename across.
+
+---
+
+## `refine-journeys`
+
+`.claude/skills/refine-journeys/SKILL.md`
+
+**Fires when** a journey has gone stale since the workflows under it moved, when
+a seam belongs to no workflow and nothing holds it, when one is needed for a
+persona who has none, or when a journey has drifted into being a longer
+`workflows/README.md`.
+
+**The premise.** This is the one living layer nothing asserts, so it rots
+quietly: the workflows move, every gate stays green, and the prose goes on
+describing a product that changed two versions ago. Nothing reports that — it is
+a git question rather than a file question, and until it is a check it is this
+skill's job, done by hand.
+
+**What it does.** Reads the journey against the workflow files it names, id by
+id and in the order they are first reached. Keeps the layer in its own costume:
+a checkable sentence belongs in a workflow, a judgment about which workflow
+matters belongs in the evaluative README, and a seam that is somebody's fault is
+an issue rather than an arc. Says when the journey was last true.
+
+**What it never does.** Write Gherkin. Invent a gate for prose — the folder is
+unasserted on purpose, and the only norm it enforces is the repo-wide one it
+owns: **a warning that survives two versions either becomes an error or gets
+deleted.**
+
+---
+
+## `refine-personas`
+
+`.claude/skills/refine-personas/SKILL.md`
+
+**Fires when** a persona needs adding, amending or retiring, when a boundary —
+*not for someone who…* — is what a change actually turns on, when a persona is
+named by no workflow, or when the human testing the repo is being mistaken for
+the person it is built for.
+
+**The premise.** This is the highest-leverage file in the repository and the one
+edited most casually. Every workflow is written for somebody in this folder and
+every feature is downstream of a workflow, so a sentence added to a boundary lets
+a whole class of features in or out.
+
+**What it does.** Reads both halves of the file — who they are, and who they are
+not — and asks whether the boundary is still where it was drawn. Then holds the
+file to the design-persona rules line by line: behaviour rather than biography,
+end and experience goals rather than life goals, no demographic doing
+argumentative work, and the persona's *type* declared out loud — Nell is a
+lightweight persona built from one tester's reports and no research, which is
+legitimate until somebody reads it as researched. It also keeps the layers
+apart: the person lives here, what they attempt lives in `specs/workflows/`, the
+job behind one request is `refine-spec`'s, and the simulation schema that gives a
+model a birthday and a Big Five score is a different artifact entirely. The rules
+are sourced at the foot of the skill — Goodwin, NN/g, Indi Young. Deletes a persona the product has stopped being
+for, rather than shelving them where they get read as current — `@retired` marks
+a transition, not a resting place. Handles the gate that runs both ways, which means its two edits land in
+the workflows folder: adding a persona needs a workflow to name them, retiring
+one orphans every workflow that does — either way the workflow change goes first,
+on its own.
+
+**What it refuses.** A persona written to make a wanted feature legal. The tell
+is order of arrival — the feature existed before the person did. Related: the
+human testing this repo has no file here on purpose, because a `@persona:` tag
+would let a workflow be written for them. What they *find* is real; what they
+*want* is checked against the persona first.
 
 ---
 

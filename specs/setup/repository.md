@@ -20,8 +20,6 @@ specs/
   personas/*.md          who the app is for — one file, one @persona: tag
   journeys/*.md          the arc across months, and the seams — prose, never asserted
   workflows/*.feature    the six bounded attempts, each walked by a test
-  persona.md             tombstone → personas/
-  workflows.md           tombstone → workflows/
   README.md              how the spec layers fit together
   setup/                 this folder — how the repo works
   features/<area>/

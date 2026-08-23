@@ -6,7 +6,7 @@ the method for making it. It lives in a book, and it is kept.
 This folder replaces `../todo/`. The todo — a thing you get rid of by finishing
 it — is gone, and with it the whole idea of done. What that means, and why the
 rules about it were retired rather than reworded, is in
-`../../changes/0004-recipe-book.md` and `../RETIRED.md`.
+`../../changes/0004-recipe-book.md`.
 
 ## Nothing is finished
 
