@@ -42,9 +42,10 @@ least one feature, or carry `@planned`; `npm run trace` fails otherwise. See
   anywhere checking it. The tag says so out loud rather than letting the silence
   read as coverage. It comes off when a feature file claims it.
 - `@guarantee:survives-return` — **Trustworthy.** Anything on screen has been
-  written to `localStorage`. If it is visible, it survives a refresh. Some of
-  what is in here exists nowhere else, which is why this one outranks every
-  workflow — see [personas/nell.md](personas/nell.md). Asserted at the end of all
+  written to `localStorage`. If it is visible, it survives a refresh. His version of
+  a recipe exists nowhere else — a model will hand back *a* recipe again, but
+  never the one he converged on — which is why this one outranks every workflow;
+  see [personas/nell.md](personas/nell.md). Asserted at the end of all
   six workflow walkthroughs as well as by `features/storage/`.
 - `@guarantee:readable-while-cooking` — **Legible at a glance, and from a step
   back.** The contents is the interface of a book, and an open recipe is read
