@@ -440,6 +440,19 @@ async function open(seed, model = null, at = 'book', day = null) {
     /** The favourites at the front door, read as the results are. */
     favourites: () => favouriteEls().map(rowReads),
 
+    /**
+     * One of the three lists with the colour column the Gherkin adds: the
+     * recipe, the book it names, and what that book is bound in.
+     *
+     * One reader over three lists because it is one row drawn three times, and
+     * a rule about all of them should not be able to pass on two.
+     */
+    worn: (list) =>
+      ({ favourites: favouriteEls, picks: pickEls, results: resultEls })[list]().map((el) => [
+        ...rowReads(el),
+        el.dataset.colour,
+      ]),
+
     /** Whether the favourites are drawn above the picks. */
     async favouritesComeFirst() {
       const lists = [...doc.querySelectorAll('#favourites, #picks')].filter((el) => !el.hidden);

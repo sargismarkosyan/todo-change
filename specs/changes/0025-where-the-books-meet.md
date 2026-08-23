@@ -1,6 +1,6 @@
 # Spec 0025: where the books meet
 
-- **Status:** proposed
+- **Status:** shipped
 - **Issue:** [#30](https://github.com/sargismarkosyan/todo-change/issues/30) —
   "on a home screen the name of the book is shown next to the recepie name
   aligned to right but there is no ribbon to indicate the book"

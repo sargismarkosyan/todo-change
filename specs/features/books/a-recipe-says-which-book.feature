@@ -31,7 +31,7 @@ Feature: A recipe away from its book says which one it is in
       | Roast chicken |
       | Lemon chicken |
 
-  @rule:every-recipe-naming-its-book-wears-its-colour @planned
+  @rule:every-recipe-naming-its-book-wears-its-colour
   Rule: Wherever a recipe names the book it is in, that book's colour is beside the name
 
     Example: the front door, with two books coloured
