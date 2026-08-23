@@ -1,4 +1,4 @@
-@feature:suggesting-refusing @workflow:fill-a-recipe-in
+@feature:suggesting-refusing @workflow:get-something-to-cook
 Feature: Not taking the draft
 
   Three ways to end up with nothing, and all three leave the recipe exactly as

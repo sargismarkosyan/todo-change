@@ -1,4 +1,4 @@
-@feature:recipe-method @workflow:fill-a-recipe-in
+@feature:recipe-method @workflow:get-something-to-cook
 Feature: The method
 
   The method is what to do, one step per line, in the order it happens. Steps

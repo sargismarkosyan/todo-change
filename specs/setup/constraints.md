@@ -228,7 +228,7 @@ the same posture this file takes to a stored string.
 **Popovers are still not pages.** The book menu and the AI settings both open
 over the contents and shut on the next click; nothing is navigated to and nothing
 is navigated back from, and neither gets an address. A "settings page" would
-break this constraint and `../personas/nell.md` at once, which is why neither of them
+break this constraint and `../personas/theo.md` at once, which is why neither of them
 is one.
 
 ## Logic stays out of the DOM where it can
@@ -249,7 +249,7 @@ Fixed across specs, code, and UI copy. Defined in [`../spec.md`](../spec.md):
 **the contents**, **ingredient**, **the method** and its **steps**, **the box**,
 **the search box**, **AI**, **a draft**, **a proposal**.
 
-**AI** is the one word here that names the machine rather than what Nell gets,
+**AI** is the one word here that names the machine rather than what Theo gets,
 added in version 0009 for the thing that is downloaded, switched on and reported
 on. A **proposal** is what comes out of it, and it is never "generated" — see
 `../features/suggesting/spec.md`.

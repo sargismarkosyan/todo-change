@@ -102,19 +102,35 @@ workflow had absorbed eleven, because the list had been maintained as a side
 effect of specs about other things for fourteen versions. Nothing was lying; the
 list had simply stopped being edited on purpose.
 
-**What it does.** Runs `npm run trace` and `git log` on the folder first, since
-those are the only things that have actually read the map. Finds the drift — what
-the file claims, what is true, how many features sit under each workflow — and
-says whether it is drift or a decision. Then holds each candidate against the one
-definition (**a trigger, some steps, an end state you can stand at**): no trigger
-and no end state means it is not a workflow at all, two end states make it two workflows, a
-category is not an attempt. Updates the evaluative map paragraph in
-`workflows/README.md` alongside the files. Deletes rather than shelves: since
-[0019](../changes/0019-git-remembers.md) a dropped workflow leaves the tree, and
-the change spec that dropped it is where it is explained.
+**What it does.** Runs as an **interview** about one occasion, not the usual
+case: *what set it off* (a trigger is a situation, never a decision to use the
+app — *"when I wanted to use it"* is circular), *how did you know you were
+finished* (no answer means no end state, and nothing to walk), *what did you do
+when it went wrong*, and *how long did that take before you would have given up*.
+It never asks what steps somebody would like — that is design, and the answer
+comes back as the product described to itself.
 
-**Where it hands off.** A retirement that orphans a journey reference or a
-persona is the sibling skill's file and a separate change — theirs lands first.
+Then it holds the file to the definition: no trigger and no end state means it is
+not a workflow but something that must always be true; two end states means two
+workflows; a category is not an attempt; eleven features under one id means two
+sharing it. One path, not a branch — several entry points converging on one end
+state is one workflow, but an "or else" in the examples means the attempt was cut
+too coarsely.
+
+It writes the narrative as a **job story** — *When `<situation>`, I want
+`<motivation>`, so `<outcome>`* — because the role-first form starts from who
+somebody is and assumes that explains the motivation. And it writes the examples
+**declaratively**: no clicks, no element names, one behaviour each, named for
+what they prove, using the product's own vocabulary, covering a failure rather
+than only the ordinary case, and ending with the return.
+
+`specs/workflows/TEMPLATE.feature` carries that shape with the rules inline.
+
+**What it refuses.** A workflow invented to give an orphan feature a home. The
+gate says every feature must name a workflow, so when one serves nothing the
+cheapest fix is a new workflow shaped exactly like it — the gate satisfied and
+the product lied to. The tell is order of arrival: the feature existed before the
+attempt did.
 
 **What it never does.** Touch `src/` or `tests/`. Rewrite what a feature
 promises — retagging one with what it serves is workflow work; changing its
@@ -190,7 +206,7 @@ every feature is downstream of a workflow, so a sentence added to a boundary let
 a whole class of features in or out.
 
 **What it does.** Runs as an **interview** first: nobody in this repo has met
-Nell, so every fact comes from the human and a fact nobody gave is one that was
+Theo, so every fact comes from the human and a fact nobody gave is one that was
 invented. It asks in rounds of three or four, each question carrying a
 recommendation and one line on what a different answer would change; it asks
 about behaviour rather than preference, chases the answers that collide with a
@@ -202,7 +218,7 @@ whether that is drift or a decision. Either way it asks whether the boundary is
 still where it was drawn. Then holds the
 file to the design-persona rules line by line: behaviour rather than biography,
 end and experience goals rather than life goals, no demographic doing
-argumentative work, and the persona's *type* declared out loud — Nell is a
+argumentative work, and the persona's *type* declared out loud — Theo is a
 lightweight persona built from one tester's reports and no research, which is
 legitimate until somebody reads it as researched. It also keeps the layers
 apart: the person lives here, what they attempt lives in `specs/workflows/`, the
@@ -261,7 +277,7 @@ noticed should be lost between their chat message and the tracker.
 **Remember who is reporting.** The human testing this repo is not the persona —
 see [`../personas/README.md`](../personas/README.md), which gives them a
 paragraph and deliberately no `@persona:` tag. What they *find* is real: a crash is a
-crash. What they *want* has to be checked against Nell before it becomes a spec.
+crash. What they *want* has to be checked against Theo before it becomes a spec.
 
 ---
 

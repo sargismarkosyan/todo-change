@@ -1,4 +1,4 @@
-// specs/workflows/correct-a-line.feature
+// specs/workflows/cook-and-correct.feature
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +11,7 @@ const dictatedOutOfOrder = async () => {
   return app;
 };
 
-workflow('correct-a-line', () => {
+workflow('cook-and-correct', () => {
   test('a step dictated out of order is put first', async () => {
     const app = await dictatedOutOfOrder();
 

@@ -5,7 +5,8 @@ testable and must not wear the costume.
 
 | File | Tag | |
 |---|---|---|
-| [keeping-what-you-cook.md](keeping-what-you-cook.md) | `@journey:keeping-what-you-cook` `@persona:nell` | A year of it, and the four seams between workflows. |
+| [getting-tonights-dinner-made.md](getting-tonights-dinner-made.md) | `@persona:theo` | One evening, most nights. Where the corrections are made and lost. |
+| [cooking-it-the-same-way-twice.md](cooking-it-the-same-way-twice.md) | `@persona:theo` | Months. Whether the version that worked comes back. |
 
 There is one, so this index is currently doing no work — with a single journey
 the file *is* the orientation. It exists because "read this first" needs an

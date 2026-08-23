@@ -1,4 +1,4 @@
-@feature:storage-recovery @workflow:name-a-recipe @workflow:find-a-recipe
+@feature:storage-recovery @workflow:get-something-to-cook @workflow:find-the-one-that-worked
 Feature: Surviving bad stored data
 
   localStorage is editable by anyone with devtools and shared with every other

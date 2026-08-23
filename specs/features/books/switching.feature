@@ -1,4 +1,4 @@
-@feature:book-switching @workflow:find-a-recipe
+@feature:book-switching @workflow:find-the-one-that-worked
 Feature: Switching books
 
   Recipes live in a book, and exactly one book is open at a time. The contents

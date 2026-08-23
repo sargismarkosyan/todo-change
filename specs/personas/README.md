@@ -5,15 +5,12 @@ One file per persona, one `@persona:<id>` tag at the top of each. A persona is
 
 | File | Tag | |
 |---|---|---|
-| [nell.md](nell.md) | `@persona:nell` | Who this app was built for: the recipes are hers and some exist nowhere else. |
-| [theo.md](theo.md) | `@persona:theo` | Added in 0021. Gets his recipes from a model and cannot find the good version again. |
+| [theo.md](theo.md) | `@persona:theo` | Who this app is for: he gets his recipes from a model and cannot find the good version again. |
 
-**Two personas is a cost, not a feature.** Every change spec must now say which
-of them it serves, and a change that serves one at the other's expense has to
-argue for that out loud. They overlap in what they do and diverge in why: Nell
-is keeping something irreplaceable, Theo is trying to land the same result
-twice. Where the six workflows sit between them is
-[`../workflows/README.md`](../workflows/README.md)'s question, not this file's.
+**One persona, and that is deliberate.** A second was live for two versions and
+went when the workflows were re-cut around what Theo attempts; the change spec
+that removed them is where the argument is. Adding another is a decision about
+what product this is, argued on its own before anything is built for them.
 
 **The gate runs both ways.** Every workflow in
 [`../workflows/`](../workflows/README.md) must name at least one live persona,
@@ -33,13 +30,13 @@ by everyone who was not there when it was shelved.
 
 ## The other person in the room
 
-The human testing this repo is **not** Nell, and has no file here on purpose —
+The human testing this repo is **not** Theo, and has no file here on purpose —
 they are not who the product is for, so a `@persona:` tag would let a workflow
 be written for them.
 
 They are stress-testing the app deliberately: pasting odd input, opening
-devtools, corrupting `localStorage`, trying things Nell never would.
+devtools, corrupting `localStorage`, trying things Theo never would.
 
 Both matter, differently. What the tester *finds* is real: a crash is a crash.
-What the tester *wants* has to be checked against Nell before it becomes a spec.
+What the tester *wants* has to be checked against Theo before it becomes a spec.
 That check is the [`refine-spec`](../setup/skills.md) skill's first job.

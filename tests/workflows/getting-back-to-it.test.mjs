@@ -1,4 +1,4 @@
-// specs/workflows/find-a-recipe.feature
+// specs/workflows/find-the-one-that-worked.feature
 //
 // One attempt, three entry points — a book in mind, a name in mind, or nothing
 // in mind at all. Each walks to the same end state: the recipe is open.
@@ -23,7 +23,7 @@ const TWO_BOOKS = storedBooks(
   'b1',
 );
 
-workflow('find-a-recipe', () => {
+workflow('find-the-one-that-worked', () => {
   test('at the fridge, with a book in mind', async () => {
     const app = await openStore(TWO_BOOKS);
 

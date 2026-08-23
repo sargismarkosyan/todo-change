@@ -1,4 +1,4 @@
-@feature:recipe-reordering @workflow:correct-a-line
+@feature:recipe-reordering @workflow:cook-and-correct
 Feature: Putting a line where it belongs
 
   A recipe is dictated out of order. "Cream the butter and sugar — oh, and heat
