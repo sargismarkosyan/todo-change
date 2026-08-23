@@ -49,15 +49,14 @@ matters.
 
 ## What is *not* a workflow
 
-**Guarantees.** *Cook from it* and *Return* were on the old list of five and
+**Things that must always be true.** *Cook from it* and *Return* were on the old list of five and
 neither is a bounded attempt: their steps were literally *"Look at it. Keep
 looking at it."* and *"Open the app. Look."* A property with no trigger and no
 end state cannot be walked, so it cannot be a workflow — and a bucket nothing
 can be walked in fills up with strays, which is exactly what happened.
 
-They are now `@guarantee:` ids, declared in [`../spec.md`](../spec.md) under
-*What it must always be*, and asserted **inside** every workflow above rather
-than in a folder of their own. Every workflow's last example comes back to the
+They are now prose in [`../spec.md`](../spec.md) under *What it must always be*,
+asserted **inside** every workflow above rather than in a folder of their own. Every workflow's last example comes back to the
 app and finds it exactly as left; that is `survives-return` asserted six times
 instead of once.
 
@@ -72,11 +71,10 @@ because no workflow file can hold a seam between two workflows.
 
 | Check | Level |
 |---|---|
-| every feature names ≥1 live `@workflow:` or `@guarantee:` | error |
+| every feature names ≥1 live `@workflow:` | error |
 | every workflow is claimed by ≥1 feature | error |
 | every workflow names ≥1 live `@persona:` | error |
 | every persona is named by ≥1 workflow, or is `@retired` | error |
-| every guarantee is claimed by ≥1 feature, or is `@planned` | error |
 | every workflow is walked by ≥1 end-to-end test | error |
 | a journey naming a workflow that does not exist | error |
 | a workflow naming no journey | warning |

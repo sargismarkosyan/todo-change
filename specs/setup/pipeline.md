@@ -71,25 +71,23 @@ Everything below is `tools/trace.mjs` reusing `tools/gherkin.mjs`; nothing new
 was invented to read it.
 
 ```
-feature   →  workflow / guarantee   every feature says what it serves
+feature   →  workflow              every feature says what it serves
 workflow  →  feature                no workflow nothing implements
 workflow  →  test                   no walkthrough nothing walks
 workflow  →  persona                no workflow for nobody
 persona   →  workflow               no persona nobody does anything as
-guarantee →  feature                no always-claim nothing asserts
 journey   →  workflow               no dangling reference
 ```
 
 | Failure | What it means |
 |---|---|
-| a feature naming no `@workflow:` or `@guarantee:` | It serves nothing anybody wrote down. Tag it, or the thing it serves is missing from `specs/workflows/`. |
-| a feature naming a workflow or guarantee that does not exist | A typo, or an id that was renamed. The ids are in `specs/workflows/` and `specs/spec.md`. |
+| a feature naming no `@workflow:` | It serves nothing anybody wrote down. Tag it, or the thing it serves is missing from `specs/workflows/`. |
+| a feature naming a workflow that does not exist | A typo, or an id that was renamed. The ids are in `specs/workflows/`. |
 | a workflow claimed by no feature | Specced and never built. Tag a feature, or tag the workflow `@planned`. |
 | a workflow walked by no test | Its `Example:` blocks are a costume. Write the walkthrough in `tests/workflows/`. |
 | a workflow naming no live `@persona:` | A workflow for nobody, or one pointing only at a `@retired` persona. |
 | a persona named by no workflow | Nobody does anything as them. Give them a workflow, or tag the file `@retired` — which is for a persona no workflow names *yet*, not a shelf. |
-| a guarantee asserted by no feature | The product spec claims something always true that nothing checks. Tag a feature, or tag the bullet `@planned` to say so out loud. |
-| a `@planned` workflow or guarantee that *is* claimed | Same as a `@planned` Rule with a test: the tag should have come off. |
+| a `@planned` workflow that *is* claimed | Same as a `@planned` Rule with a test: the tag should have come off. |
 | a journey naming a workflow that does not exist | A dangling reference is factually wrong, not a judgment call. |
 
 **One warning, not four.** A workflow naming no `@journey:` warns rather than
@@ -105,7 +103,7 @@ a workflow since its file was last edited. Both are git questions rather than
 file questions, and CI checks out at `fetch-depth: 1` where `git log -- <path>`
 returns nothing — so both would silently pass forever. They are version 0019.
 
-The second half of the output is the map: every workflow and guarantee, who it
+The second half of the output is the map: every workflow, who it
 is for, and the feature files serving it. It is the thing the hand-maintained
 `Specs.` lists in the old `workflows.md` were trying to be, and it is generated
 rather than typed — which is the whole of the fix, since nine of thirty-five
@@ -134,9 +132,9 @@ Feature: Writing a recipe down
   will report the test as claiming something that does not exist.
 - `@planned` marks a rule that is specced but not built. Specs land before code,
   so this is the normal state of a new rule.
-- `@workflow:<id>` and `@guarantee:<id>` on every Feature, saying what it serves.
+- `@workflow:<id>` and `@workflow:<id>` on every Feature, saying what it serves.
   Both may repeat: a feature can serve two workflows, and `recipes/reading`
-  asserts two guarantees.
+  asserts two of the always-true promises.
 - `@persona:<id>` and `@journey:<id>` on every workflow. Not on features — every
   feature reaches a persona through its workflow, and a second path to the same
   fact is a second thing to keep true.
@@ -243,13 +241,12 @@ They were tested against deliberate violations rather than assumed to work:
 | behaviour test outside `rule()` | fails |
 | behaviour file with no `rule()` at all | fails |
 | `@planned` rule that has a test | fails |
-| feature naming no `@workflow:` or `@guarantee:` | fails |
+| feature naming no `@workflow:` | fails |
 | feature naming a workflow that does not exist | fails |
 | workflow claimed by no feature | fails |
 | workflow walked by no test | fails |
 | workflow naming a persona that does not exist | fails |
 | persona with `@retired` removed and no workflow naming them | fails |
-| guarantee asserted by no feature | fails |
 | journey naming a workflow that does not exist | fails |
 | workflow naming no `@journey:` | warns, does not fail |
 | module at 40% branch / 50% function coverage | fails |

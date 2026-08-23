@@ -1,7 +1,7 @@
 // specs/workflows/name-a-recipe.feature
 //
 // A walkthrough, not a rule check. Trigger to end state in one sequence, then
-// back to the app to find it as it was left — which is @guarantee:survives-return
+// back to the app to find it as it was left — which is the trustworthy promise
 // asserted where it actually matters rather than once, in storage/.
 
 import { test } from 'node:test';

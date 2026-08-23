@@ -68,7 +68,7 @@ what makes an all-whitespace book impossible.
 
 **A book is bound in one of six colours**, and wears it down the binding edge of
 the page — the ribbon and the stitching — and beside its name in the book menu.
-What that looks like is `../guarantees/spec.md`; what it is *for* is here.
+What that looks like is `../always/spec.md`; what it is *for* is here.
 
 It is for the sentence two sections up: a page of five recipe names looks much
 the same in any book, and writing into the wrong one is the mistake this feature

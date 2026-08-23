@@ -35,7 +35,7 @@ view layer implying one — is now a deliberate yes to the first and still a no 
 the second. Popovers are still not pages.
 
 The reason to spend an address on this rather than an in-page toggle is
-`@guarantee:survives-return`. A pinned tab is how this app is used, and a
+*Trustworthy*. A pinned tab is how this app is used, and a
 pinned tab remembers a URL. `#/book/<id>` means reopening it lands on the book it
 was left on, with the box under the cursor, without the app having to guess from
 storage.

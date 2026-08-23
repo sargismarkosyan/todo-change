@@ -271,45 +271,6 @@ export const workflowsNamedIn = (path) => [
   ...new Set([...readFileSync(path, 'utf8').matchAll(/@workflow:([\w-]+)/g)].map((m) => m[1])),
 ];
 
-/**
- * The guarantee ids, read from specs/spec.md's "What it must always be".
- *
- * They live there rather than in files of their own because a guarantee has no
- * trigger and no attempt: there is no scenario to write, and the assertions
- * already exist as ordinary features.
- *
- * Returns { guarantees, errors }.
- */
-export function loadGuarantees(path = PRODUCT_SPEC) {
-  const guarantees = [];
-  const errors = [];
-  const seen = new Set();
-
-  let text;
-  try {
-    text = readFileSync(path, 'utf8');
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
-    return { guarantees, errors: [`${path}: no such file`] };
-  }
-
-  text
-    .split('\n')
-    .forEach((raw, index) => {
-      const match = raw.match(/^-\s+`@guarantee:([\w-]+)`(.*)$/);
-      if (!match) return;
-      const [, id, rest] = match;
-      if (seen.has(id)) {
-        errors.push(`${path}:${index + 1}: guarantee id "${id}" is declared twice`);
-        return;
-      }
-      seen.add(id);
-      guarantees.push({ id, planned: rest.includes('`@planned`'), path, line: index + 1 });
-    });
-
-  if (guarantees.length === 0) errors.push(`${path}: no "@guarantee:<id>" bullets found`);
-  return { guarantees, errors };
-}
 
 /** Path as written in specs, for messages. */
 export const shortPath = (path) => relative(process.cwd(), path) || path;

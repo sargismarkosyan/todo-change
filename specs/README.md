@@ -28,16 +28,17 @@ examples something walks. [`journeys/`](journeys/README.md) is the prose layer
 that carries what no workflow file can: the arc across months, and the seams
 between two workflows where neither one is at fault.
 
-**Guarantees are not a fourth folder.** A property every workflow holds — instant,
-survives a return, readable while cooking — has no trigger and no attempt, so
-there is no scenario to write. The ids live in [`spec.md`](spec.md) under *What
-it must always be*, and ordinary feature files carry `@guarantee:<id>`.
+**What must always be true is not a fourth folder.** Instant, survives a return,
+readable while cooking: those have no trigger and no attempt, so there is no
+scenario to write and nothing to walk. They are prose in [`spec.md`](spec.md)
+under *What it must always be*, asserted by ordinary feature files that name the
+workflow they sit in.
 
 Every change spec must name the persona and the workflow it serves. Since
 [change 0018](changes/0018-what-it-serves.md) that is a gate rather than a habit:
 `npm run trace` fails if a feature serves nothing, if a workflow is implemented
 by nothing, if a workflow is walked by no test, if a persona is named by no
-workflow, or if a guarantee is asserted by no feature.
+workflow.
 
 They change rarely. When one does change, it is a decision about what the product
 *is*, and belongs in a change spec of its own — and **that edit is confirmed on

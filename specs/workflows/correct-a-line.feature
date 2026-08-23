@@ -26,7 +26,7 @@ Feature: Correct a line
   **Where it breaks.** A line that does not follow the hand holding it. A page
   that reflows around the thing being moved. A drag that cannot be started from
   the keyboard, which makes the fix available only to one kind of hand — see
-  `@guarantee:within-reach`.
+  *reachable by every hand*.
 
   Example: a step dictated out of order is put first
     Given "Apple cake" has the method:
