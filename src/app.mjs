@@ -36,7 +36,7 @@ import {
   switchTo,
   withOpenRecipes,
 } from './books.mjs';
-import { isEmptyDraft, usableDraft } from './suggesting.mjs';
+import { isEmptyDraft, isProposed, usableDraft } from './suggesting.mjs';
 import { readStore, writeStore } from './storage.mjs';
 // The two libraries this app ships. Vendored, not installed — see
 // vendor/vue/README.md, vendor/sortable/README.md and
@@ -368,9 +368,17 @@ export function mountApp(doc, storage, model = null, now = () => new Date()) {
     for (const entry of entriesOf(recipe, spec)) {
       if (entry.kind === 'line') {
         const line = byId.get(entry.id);
-        if (line) {
+        if (!line) continue;
+        if (entry.mark === undefined || !wanted.has(entry)) {
           next.push(line);
           entries.push(entry);
+          continue;
+        }
+        // A removal taken drops the line; a change taken rewrites it where it
+        // stands, and the line comes out of this unmarked and ordinary.
+        if (entry.mark === 'change') {
+          next.push({ ...line, text: entry.text });
+          entries.push({ kind: 'line', id: line.id });
         }
         continue;
       }
@@ -547,16 +555,58 @@ export function mountApp(doc, storage, model = null, now = () => new Date()) {
     );
   }
 
-  function lineRow(recipe, spec, line) {
-    return h('li', { class: spec.block, 'data-id': line.id, key: line.id }, [
-      handle(recipe, spec, line.id, line.text),
-      h('span', { class: `${spec.block}__text` }, line.text),
-      deleteButton(spec.block, line.id, line.text, () => [
-        `.recipe__${spec.key}-lines`,
-        entriesOf(recipe, spec).findIndex((entry) => entry.id === line.id),
-        `${spec.block}-box-${recipe.id}`,
-      ]),
-    ]);
+  function lineRow(recipe, spec, line, entry) {
+    // A line the model wants gone is struck through and still entirely there:
+    // it is stored, it survives a reload, and it goes only on a press. A line
+    // it wants changed is struck the same way, with the new text beneath.
+    const going = entry?.mark !== undefined;
+    return h(
+      'li',
+      { class: going ? `${spec.block} going` : spec.block, 'data-id': line.id, key: line.id },
+      [
+        handle(recipe, spec, line.id, line.text),
+        entry?.mark === 'remove'
+          ? h(
+              'button',
+              {
+                type: 'button',
+                class: 'proposal__take',
+                'aria-label': `Remove ${line.text} from ${recipe.name}`,
+                onClick: () => commitRecipes(accept(recipe, spec, new Set([entry]))),
+              },
+              line.text,
+            )
+          : h('span', { class: `${spec.block}__text` }, line.text),
+        deleteButton(spec.block, line.id, line.text, () => [
+          `.recipe__${spec.key}-lines`,
+          entriesOf(recipe, spec).findIndex((each) => each.id === line.id),
+          `${spec.block}-box-${recipe.id}`,
+        ]),
+      ],
+    );
+  }
+
+  /**
+   * What a line would become, drawn under the line it replaces.
+   *
+   * The press belongs here rather than on the struck line above: this row is
+   * what you get if you take it, and a change is one press for both halves.
+   */
+  function becomingRow(recipe, spec, entry) {
+    return h(
+      'li',
+      { class: `${spec.block} proposal becoming`, key: `${entry.id}:becoming` },
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'proposal__take',
+          'aria-label': `Change ${recipe.name} to ${entry.text}`,
+          onClick: () => commitRecipes(accept(recipe, spec, new Set([entry]))),
+        },
+        entry.text,
+      ),
+    );
   }
 
   /**
@@ -623,11 +673,11 @@ export function mountApp(doc, storage, model = null, now = () => new Date()) {
       h(
         'ul',
         { class: `recipe__${spec.key}-lines`, key: `${recipe.id}:${spec.key}` },
-        entriesOf(recipe, spec).map((entry) =>
-          entry.kind === 'line'
-            ? lineRow(recipe, spec, held.get(entry.id))
-            : proposalRow(recipe, spec, entry),
-        ),
+        entriesOf(recipe, spec).flatMap((entry) => {
+          if (entry.kind !== 'line') return proposalRow(recipe, spec, entry);
+          const row = lineRow(recipe, spec, held.get(entry.id), entry);
+          return entry.mark === 'change' ? [row, becomingRow(recipe, spec, entry)] : row;
+        }),
       ),
       [[sortableLines, { recipeId: recipe.id, key: spec.key }]],
     );
@@ -662,7 +712,10 @@ export function mountApp(doc, storage, model = null, now = () => new Date()) {
     if (!working && isDrafting(recipe)) {
       // Taking the lot is the press to be honest about: per-line acceptance is
       // what keeps an unread quantity out of the book, and this is the way
-      // round it. A second control, never the default.
+      // round it. A second control, never the default. Since 0026 it can also
+      // delete lines somebody typed, which is the sharpest thing in the app —
+      // it stays one press because a "Take all" that quietly skipped half the
+      // draft would be the worse lie.
       children.push(
         h(
           'button',
@@ -672,9 +725,7 @@ export function mountApp(doc, storage, model = null, now = () => new Date()) {
             onClick: () => {
               let next = recipes();
               for (const spec of GROUPS) {
-                const wanted = new Set(
-                  entriesOf(recipe, spec).filter((entry) => entry.kind === 'proposal'),
-                );
+                const wanted = new Set(entriesOf(recipe, spec).filter(isProposed));
                 const taken = accept(recipe, spec, wanted).find((each) => each.id === recipe.id);
                 // Each group folds onto the last, so the whole draft is one write.
                 next = setGroup(next, recipe.id, spec.key, linesOf(taken, spec.key));

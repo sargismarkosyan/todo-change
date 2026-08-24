@@ -51,9 +51,23 @@ groups: what the recipe takes and how it is made. None of it is stored. Each
 proposed line is accepted on its own, and the ones not accepted are gone when
 the draft is dismissed.
 
-**Added, never written over.** A draft is put beside what is already there, not
-in place of it: nothing is replaced, nothing is reordered, and a line the recipe
-already holds is not proposed back to it.
+**Three kinds, and the recipe holds still under all of them.** Version 0026
+ended the rule that a draft could only add. A proposal is a **proposed change**
+— add a line, change one, take one out — because the model had no way to say
+"that should be 300g, not 200g" and said it the only way it could: by proposing
+a second line. Issue #21 is that, in its purest form: a quarter cup of
+granulated sugar and a half cup of it, side by side, indistinguishable from
+seven genuinely distinct ingredients.
+
+What did **not** change is the part that was load-bearing. Nothing is replaced
+or removed until it is accepted, one press at a time, and turning the draft down
+leaves the recipe exactly as it was. The old wording — *added, never written
+over* — was protecting the recipe from the model, and the protection was never
+the additivity. It was per-line acceptance, which is untouched and now carries
+more weight.
+
+An added proposal still never lands on top of a line you wrote, nothing is
+reordered, and a line the recipe already holds is not proposed back to it.
 
 That happens twice over, deliberately. The model is **told** what the recipe
 already takes and how far the method has got, so it usually does not repeat
@@ -64,6 +78,15 @@ wearing a capital. It is not by meaning — "3 Bramley apples" beside "3 apples"
 is a second proposal, because deciding those are the same thing is a guess this
 app has no business making. Accepted lines append the way typed
 ones do — oldest first, because a method is a sequence.
+
+**A change is a removal and an addition drawn together**, and that is the whole
+of it: the line struck through, the new text beneath, one press taking both
+halves. One visual vocabulary covers both kinds, and there is no third thing to
+learn. A change or removal naming no line is dropped rather than guessed at —
+you cannot change a line that is not there, and turning it into an addition
+would be the app inventing an intention. That is deliberately unlike an *added*
+proposal with a bad index, which lands last: an add always has somewhere to go,
+and a mark-up does not.
 
 **Both groups at once, one press.** The alternative — a control per group, so
 the method could be drafted from ingredients you had already approved — was
@@ -117,6 +140,14 @@ into what goes on the card, and it survives into the book once accepted. The
 prompt now says the position is a field beside the text and never inside it, and
 what is written so far is shown with bracketed positions so that a number
 already in a line cannot be mistaken for one.
+
+**An ingredient is proposed once, and that is the prompt's job.** Two lines in
+one answer naming the same thing with different amounts is not something the app
+can see: telling them apart means parsing an amount off the front of a line, and
+that is the parser this file and `../recipes/spec.md` both refuse. The prompt is
+the lever — the model is told to list each ingredient once with one amount, and
+to *change* what is already listed rather than add a second line for it. Giving
+it somewhere to put a disagreement is most of the fix; the sentence is the rest.
 
 **Nothing strips numbering out of a proposal**, and that is deliberate. "2 large
 eggs" is an ingredient whose first character is a digit; a rule that took the
@@ -252,6 +283,17 @@ plausible text, not correct text.
 ## What this costs
 
 Worth writing down because it is not solved.
+
+**A proposed removal is the sharpest thing here.** Since 0026 the model can
+propose taking out a line Theo typed, and there is no undo anywhere in this app.
+Three things hold it: the line is struck through on screen before anything
+happens, nothing goes until a press, and the press is per line. That is the same
+mitigation as everything else in this folder, applied to the one action that
+cannot be walked back — and it is a real risk taken, not a solved problem.
+`Take all` applies removals with everything else, which is the sharpest edge of
+the sharpest thing; it stays one press because a `Take all` that quietly skipped
+part of the draft would be worse, and it is a second control that is never the
+default.
 
 **A wrong quantity is worse than a wrong word.** Tagging something "chicken" by
 mistake made a filter lie; "200g plain flour" where the recipe wanted 300g is a

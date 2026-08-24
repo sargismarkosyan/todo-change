@@ -1076,6 +1076,29 @@ body {
 .proposal__take::before { content: "+ "; }
 .proposal__take:hover { background: var(--page); }
 
+/* A line the model wants changed or gone: struck through, and still every bit
+   as much in the book as it was. Nothing here has happened yet — the strike is
+   a proposal drawn on a line rather than a line drawn on its way out, which is
+   why the text keeps its ordinary colour and only the rule through it is red. */
+.going .ingredient__text,
+.going .step__text,
+.going .proposal__take {
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 1px;
+}
+
+.going .proposal__take::before { content: "− "; }
+
+/* What it would become, drawn under what it replaces. No number of its own:
+   it is the same line saying something else, not a second one. */
+.becoming {
+  margin-top: -1px;
+  border-bottom-style: dashed;
+}
+
+.becoming .proposal__take::before { content: "→ "; }
+
 /* A proposal's number is the model's too, so it is drawn as the model's. */
 .step.proposal .line-handle::after {
   opacity: 0.6;

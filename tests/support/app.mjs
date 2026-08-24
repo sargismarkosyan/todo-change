@@ -176,14 +176,32 @@ async function open(seed, model = null, at = 'book', day = null) {
   const rows = (name, group) =>
     groupEl(name, group) === null ? [] : [...groupEl(name, group).children];
 
-  /** What the recipe actually holds — proposals are on the page, not in it. */
+  /**
+   * What the recipe actually holds — proposals are on the page, not in it.
+   *
+   * A line struck through because the model proposed taking it out is still a
+   * line the recipe holds, so it counts here until the press that removes it.
+   */
   const lines = (name, group) =>
     rows(name, group)
       .filter((el) => !el.classList.contains('proposal'))
-      .map((el) => el.querySelector('[class$="__text"]').textContent);
+      .map((el) => textOf(el));
 
   /** Every row of either group on screen, line or proposal alike. */
   const lineEls = () => [...doc.querySelectorAll('.ingredient, .step')];
+
+  /**
+   * What one row is: a line of yours, an addition, a line the model wants gone
+   * or changed, or the text it would become. The four the card can draw.
+   */
+  const marking = (el) =>
+    el.classList.contains('becoming')
+      ? 'becoming'
+      : el.classList.contains('going')
+        ? 'going'
+        : el.classList.contains('proposal')
+          ? 'proposed'
+          : 'mine';
   const textOf = (el) =>
     el.querySelector('[class$="__text"]')?.textContent ??
     el.querySelector('.proposal__take')?.textContent ??
@@ -698,10 +716,7 @@ async function open(seed, model = null, at = 'book', day = null) {
      * and which are only proposed — the one list this version is about.
      */
     async groupReads(name, group) {
-      return rows(name, group).map((el) => [
-        textOf(el),
-        el.classList.contains('proposal') ? 'proposed' : 'mine',
-      ]);
+      return rows(name, group).map((el) => [textOf(el), marking(el)]);
     },
 
     /** Take the lot in one press. */
@@ -941,6 +956,15 @@ export const storedBooks = (books, openId) => JSON.stringify({ books, openId });
  * exercise a model that gives no usable place.
  */
 export const at = (index, text) => ({ index, text });
+
+/** A drafted change to the line already sitting at `index`. */
+export const change = (index, text) => ({ index, text, kind: 'change' });
+
+/**
+ * A drafted removal of the line at `index`. The text is passed for the sake of
+ * a readable example — the index is what the app acts on.
+ */
+export const remove = (index, text) => ({ index, text, kind: 'remove' });
 
 /** Turn a plain string into a line that asked for the place it was written in. */
 const placed = (lines) =>

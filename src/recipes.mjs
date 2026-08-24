@@ -159,8 +159,11 @@ export function setGroup(recipes, recipeId, group, lines) {
   return recipes.map((recipe) => {
     if (recipe.id !== recipeId) return recipe;
     const before = linesOf(recipe, group);
+    // Ids alone would miss a line whose text changed in place, which is what
+    // accepting a drafted change to a line does — same line, new words.
     const same =
-      before.length === lines.length && before.every((line, at) => line.id === lines[at].id);
+      before.length === lines.length &&
+      before.every((line, at) => line.id === lines[at].id && line.text === lines[at].text);
     return same ? recipe : { ...recipe, [group]: lines };
   });
 }
