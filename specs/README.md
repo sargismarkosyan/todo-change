@@ -44,7 +44,7 @@ They change rarely. When one does change, it is a decision about what the produc
 *is*, and belongs in a change spec of its own — and **that edit is confirmed on
 its own**, separately and before the spec carrying it is approved. It is the
 largest thing a change can do and the easiest to approve without noticing. See
-[setup/process.md](setup/process.md#the-rules).
+[the method's rules](https://github.com/sargismarkosyan/livespec/blob/main/method/process.md#the-rules).
 
 ## General specs — `spec.md`
 
@@ -66,7 +66,7 @@ Splitting by UI part instead — `recipe-card.feature`, `menu.feature` — looks
 tidier and is a trap. "A recipe row renders a delete button" is an implementation
 detail in spec costume, and since tests bind to rule ids, component rules breed
 component tests wearing behaviour badges. That is the coverage filler
-[setup/pipeline.md](setup/pipeline.md) exists to reject, and neither gate can
+[the gates](https://github.com/sargismarkosyan/livespec/blob/main/method/gates.md) exist to reject, and neither gate can
 tell the difference — only this naming rule can. Reusable components are a
 `src/` concern; the contract should not know the UI has parts.
 

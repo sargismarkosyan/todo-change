@@ -39,4 +39,4 @@ devtools, corrupting `localStorage`, trying things Theo never would.
 
 Both matter, differently. What the tester *finds* is real: a crash is a crash.
 What the tester *wants* has to be checked against Theo before it becomes a spec.
-That check is the [`refine-spec`](../setup/skills.md) skill's first job.
+That check is the [`refine-spec`](https://github.com/sargismarkosyan/livespec#what-you-get) skill's first job.

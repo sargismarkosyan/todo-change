@@ -3,27 +3,36 @@
 `todo-change` is a **test bed for spec-driven development**. The app being built
 — a recipe book since version 4, a todo list before it — matters less than the
 process: every change starts as a written spec, gets implemented in one small
-step, and is captured as one commit. The deliverable is a **series of
-screenshots**, one per version.
+step, and is captured as one commit. The deliverable is a **series of animated
+GIFs**, one per version.
 
 The repo is written **only by AI**. The human uses the app, reports what they
 find, and approves specs.
 
-**Full detail lives in [`specs/setup/`](specs/setup/README.md). Read it before
-working here.**
+## The process is a plugin
+
+The loop, the rules, the git conventions, what the gates mean, the six skills and
+the spec templates all live in
+[**livespec**](https://github.com/sargismarkosyan/livespec) — enabled here in
+`.claude/settings.json`, and shared with any other repository running the same
+process. **Read it; it is not optional context.**
+
+**What stays here is what the method leaves to the repository**: the commands,
+the thresholds, the CI wiring, and this app's own decisions.
 
 | | |
 |---|---|
-| The loop, and the rules | [specs/setup/process.md](specs/setup/process.md) |
-| What lives where, git and GitHub conventions | [specs/setup/repository.md](specs/setup/repository.md) |
+| Commands, thresholds, CI, the settings that live on GitHub | [specs/setup/README.md](specs/setup/README.md) |
 | No backend, localStorage, no build step — and why | [specs/setup/constraints.md](specs/setup/constraints.md) |
-| The gates, and what each failure means | [specs/setup/pipeline.md](specs/setup/pipeline.md) |
-| How to write a test the pipeline accepts | [specs/setup/testing.md](specs/setup/testing.md) |
-| The `refine-spec` and `feedback` skills, and one per map folder | [specs/setup/skills.md](specs/setup/skills.md) |
 | How the spec layers fit together | [specs/README.md](specs/README.md) |
 | Who the app is for | [specs/personas/](specs/personas/README.md) |
 | What they actually do with it | [specs/workflows/](specs/workflows/README.md) |
 | The arc across months, and the seams | [specs/journeys/](specs/journeys/README.md) |
+
+**The line between the two:** if a sentence could survive a repository with
+pytest and a Makefile, it belongs in the plugin. If it names a command, a
+filename, a threshold or a language, it belongs in `specs/setup/`. A process
+improvement that lands as a commit here is in the wrong repository.
 
 ## The loop
 
@@ -40,38 +49,28 @@ working here.**
 
 ## Rules
 
+The full set is
+[the method's](https://github.com/sargismarkosyan/livespec/blob/main/method/process.md#the-rules).
+The ones worth having in front of you:
+
 - **Spec before code.** No implementation without an approved change spec, and no
   change spec without `refine-spec` first — a request is not a spec.
 - **One change spec = one step = one version.** Never bundle unrelated changes.
-- **A workflow or persona change is confirmed on its own.** `specs/workflows/`
-  and `specs/personas/` say what the product is and who it is for. An edit to
-  either always rides inside a spec about something else, where the spec's own
-  approval silently covers it — so show that diff by itself and get it confirmed
-  *before* asking approval for the spec. If the human reviews one thing in a
-  round, it is this.
+- **A workflow or persona change is confirmed on its own**, before the spec
+  carrying it is approved. If the human reviews one thing in a round, it is this.
 - **Feedback is never fixed on the spot.** Issue, then spec, then commit.
-- **No silent scope growth.** Found something else broken? File it as its own
-  issue rather than fixing it inline.
-- **Every commit must pass `npm run verify`.** Each one is a screenshot
-  candidate.
+- **No silent scope growth.** Found something else broken? Its own issue.
+- **Every commit must pass `npm run verify`.** Each one is a screenshot candidate.
 - **Rule ids are permanent.** Reword a `Rule:` line freely; changing its
   `@rule:<id>` orphans every test pointing at it.
 - **Never touch `src/` from a skill.** Every skill stops at the spec.
-- **`main` is protected.** Branch, then land it by pull request — direct pushes
-  are rejected for everyone. The `Verify` check must be green to merge.
+- **`main` is protected.** Branch, then land it by pull request. `Verify` must be
+  green to merge.
 - **Close the issue when the job is answered**, not when its literal request is
-  built — those differ more often than not. Comment what was asked, what shipped
-  and why they differ, then close; a dropped half goes in the comment and gets a
-  fresh issue if it is still wanted, never a stale open one. Check the `Closes
-  #N` link fired: the keyword only works immediately before the reference. Then
-  `git rm` any `docs/feedback/` image the issue embedded — that folder holds
-  evidence for open questions, not history.
-- **A pull request shows what changed.** If the app looks different, the body
-  carries an animated GIF from `docs/screenshots/`, recorded on the branch by the
-  `record-clip` skill and embedded by a raw URL pinned to the commit. The
-  deliverable is moving pictures; a description of a screen is not one, and
-  neither is a frozen frame of something happening.
-  See [repository.md](specs/setup/repository.md#every-pull-request-carries-a-moving-picture).
+  built. Then `git rm` any `docs/feedback/` image it embedded.
+- **A pull request shows what changed** — an animated GIF from
+  `docs/screenshots/`, recorded on the branch, embedded by a raw URL pinned to
+  the commit. A frozen frame of something happening is not one.
 
 ## Commands
 
@@ -87,14 +86,13 @@ npm run serve    # http://localhost:8000
 ```
 index.html            the app — the only page
 src/                  app modules and styles
-specs/setup/          how this repo works — start here
+specs/setup/          the bindings, and this app's constraints
 specs/personas/       who it is for — one file each, @persona: tagged
 specs/journeys/       the arc and the seams — prose, never asserted
-specs/workflows/      the six attempts, in Gherkin, each walked by a test
+specs/workflows/      the bounded attempts, in Gherkin, each walked by a test
 specs/                spec.md, features (Gherkin), changes
 tests/                unit/, behaviour/ and workflows/
-tools/                gherkin.mjs, trace.mjs, test.mjs
-.claude/skills/       refine-spec, refine-{workflows,journeys,personas}, feedback
+tools/                gherkin.mjs, trace.mjs, test.mjs, report.mjs
 .github/workflows/    CI and Pages deploy
 docs/screenshots/     the series — one animated GIF per version
 ```
