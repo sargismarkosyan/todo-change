@@ -11,9 +11,10 @@ Feature: The AI drafting a recipe
   is a proposal until it is accepted, because a wrong quantity is not a wrong
   word — it is a cake that does not work, and there is no undo anywhere here.
 
-  What is already on the recipe is left alone. A draft is added to a recipe,
-  never over it: nothing is replaced, no line you wrote is reordered, and a line
-  the recipe already has is not proposed back to it.
+  An added proposal is added: it never writes over a line you wrote, no line is
+  reordered, and a line the recipe already has is not proposed back to it. Since
+  version 0026 a proposal can also be a change to a line or a removal of one —
+  those are `marking-up.feature`, and they too write nothing until taken.
 
   A proposal sits **where it belongs**, not at the bottom, and a line taken out
   of the middle stays in the middle. Where they sit is `placing-a-draft.feature`;

@@ -90,7 +90,7 @@ Feature: Where a proposal sits
         | Grease the tin        | proposed |
 
   @rule:draft-does-not-touch-what-is-there
-  Rule: A draft is added to a recipe, never written over it
+  Rule: An added proposal never writes over a line that is already there
 
     Example: a recipe already half typed
       Given "Apple pie" has the ingredients:
