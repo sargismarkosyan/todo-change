@@ -10,7 +10,12 @@
 // fake one. The app never reaches for `LanguageModel` itself.
 
 /**
- * A line and the place it should take.
+ * A proposed change to a group: what kind, where, and the text.
+ *
+ * `kind` is what the line is for — `add` a line, `change` one, `remove` one —
+ * and it is optional on purpose. A model that ignores the field, or invents a
+ * fourth word for it, is proposing an addition, which is what every draft was
+ * before version 0026.
  *
  * The place is an index rather than a quotation of the line it follows: naming
  * the line would mean asking the model to quote text back exactly, and one
@@ -22,7 +27,11 @@ const LINES = {
   type: 'array',
   items: {
     type: 'object',
-    properties: { text: { type: 'string' }, index: { type: 'integer', minimum: 0 } },
+    properties: {
+      text: { type: 'string' },
+      index: { type: 'integer', minimum: 0 },
+      kind: { type: 'string', enum: ['add', 'change', 'remove'] },
+    },
     required: ['text', 'index'],
   },
 };
@@ -69,13 +78,24 @@ const SHAPE = {
  * index" got the number written into the text as well, so a method came out
  * reading "1 Preheat the oven", "10 Serve immediately". The text is what goes
  * on the card; the position is a field beside it, and the prompt now says so.
+ *
+ * **Somewhere to put a disagreement.** Version 0026: told only to add, the one
+ * thing a model could do with a line it thought was wrong was write a second
+ * one beside it — a quarter cup of granulated sugar and a half cup of it, both
+ * proposed. It can now say "change line 0" instead, and is told outright to
+ * list each ingredient once.
  */
 const DRAFTING = [
   'You help somebody finish writing a recipe down.',
   'You are given the recipe name and whatever has been written so far,',
   'each line shown with the position it sits at in square brackets.',
-  'Answer with the lines that are missing, and only those.',
-  'Never repeat a line that is already there, and never move one.',
+  'Answer with the lines that are missing and the lines that are wrong, and only',
+  'those. Give each one a kind: "add" for a line that is missing, "change" to',
+  'replace a line that is already there, "remove" to take one out. A change or a',
+  'removal gives the position of the line it acts on; a change also gives its',
+  'new text. Never move a line, and never add one that is already there.',
+  'List each ingredient once, with one amount. If something is already listed',
+  'and the amount is wrong, change that line — never add a second line for it.',
   'A part-written recipe is usually missing several lines: add what a cook',
   'would still need in order to make it.',
   'Give each line the position it should take, counting the lines already in',
@@ -196,7 +216,10 @@ function placeOf(value, length) {
  * the ones being proposed, in one order.
  *
  * Each entry is either `{ kind: 'line', id }` — a line the recipe already holds
- * — or `{ kind: 'proposal', id, text }`, which is on screen and nowhere else.
+ * — or `{ kind: 'proposal', id, text }`, which is on screen and nowhere else. A
+ * line the model wants changed or taken out is the first shape carrying a
+ * `mark`, so a mark-up travels with the line it acts on and survives the
+ * reconciliation that drops a line deleted while a draft is up.
  * The list *is* the view: what is drawn, what the numbers count, and what
  * accepting reads a position out of.
  *
@@ -208,10 +231,28 @@ function placeOf(value, length) {
 function mergeGroup(lines, proposed, newId) {
   const already = lines.map((line) => line.text.toLowerCase());
   const taken = [];
+  // Which lines the model wants changed or taken out, by their place in the
+  // group. One mark per line: the second one for a line is dropped rather than
+  // drawn on top of the first.
+  const marks = new Map();
 
   const wanted = [];
   for (const entry of proposed) {
     const text = clean(entry?.text);
+    const kind = entry?.kind === 'change' || entry?.kind === 'remove' ? entry.kind : 'add';
+
+    if (kind !== 'add') {
+      // A mark-up names the line it acts on, and a name that reaches no line is
+      // dropped rather than guessed at — unlike an addition, which always has
+      // somewhere to go and lands last. Changing a line to what it already says
+      // is not a change.
+      const at = entry?.index;
+      if (!Number.isInteger(at) || at < 0 || at >= lines.length || marks.has(at)) continue;
+      if (kind === 'change' && (text === '' || text.toLowerCase() === already[at])) continue;
+      marks.set(at, kind === 'remove' ? { mark: 'remove' } : { mark: 'change', text });
+      continue;
+    }
+
     const key = text.toLowerCase();
     // A line the recipe already holds is not proposed back to it, and the model
     // repeating itself is one proposal, not two.
@@ -228,7 +269,7 @@ function mergeGroup(lines, proposed, newId) {
   };
   lines.forEach((line, at) => {
     emitAt(at);
-    merged.push({ kind: 'line', id: line.id });
+    merged.push({ kind: 'line', id: line.id, ...marks.get(at) });
   });
   emitAt(lines.length);
   return merged;
@@ -249,8 +290,9 @@ export function usableDraft(proposed, recipe, newId) {
   };
 }
 
-/** Whether a merged draft is proposing anything at all. */
+/** Whether a merged draft is proposing anything at all — of any kind. */
 export const isEmptyDraft = (draft) =>
-  !['ingredients', 'steps'].some((group) =>
-    draft[group].some((entry) => entry.kind === 'proposal'),
-  );
+  !['ingredients', 'steps'].some((group) => draft[group].some(isProposed));
+
+/** Whether one entry of a merged group is something the model is proposing. */
+export const isProposed = (entry) => entry.kind === 'proposal' || entry.mark !== undefined;

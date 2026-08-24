@@ -30,7 +30,6 @@ Feature: The model marking up what is already written
       | 200g plain flour |
       | 3 apples         |
 
-  @planned
   @rule:draft-can-change-a-line
   Rule: A proposal can change a line already written, and writes nothing until it is taken
 
@@ -55,7 +54,6 @@ Feature: The model marking up what is already written
         | 300g plain flour |
         | 3 apples         |
 
-  @planned
   @rule:draft-can-take-a-line-out
   Rule: A proposal can take a line out, and the line stays until it is taken
 
@@ -79,7 +77,6 @@ Feature: The model marking up what is already written
         | 200g plain flour |
         | 3 apples         |
 
-  @planned
   @rule:a-mark-up-the-app-cannot-honour-is-dropped
   Rule: A change or a removal that names no line is dropped, never guessed at
 
@@ -102,7 +99,6 @@ Feature: The model marking up what is already written
         | 300g plain flour | becoming |
         | 3 apples         | mine     |
 
-  @planned
   @rule:the-lot-includes-the-mark-ups
   Rule: Taking the whole draft applies every kind, not only the additions
 
