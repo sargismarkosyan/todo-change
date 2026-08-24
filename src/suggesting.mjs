@@ -223,10 +223,11 @@ function placeOf(value, length) {
  * The list *is* the view: what is drawn, what the numbers count, and what
  * accepting reads a position out of.
  *
- * Indices are read against the group as it stands right now, all of them, so
- * proposals landing at the same place keep the order they were drafted in.
- * After this they are positions in a list rather than indices, and editing the
- * recipe moves them the way it moves anything else.
+ * Indices are read against the group as it stands right now, all of them, and
+ * proposals sharing a place are ordered by the position they asked for — only a
+ * genuine tie keeps the order they were drafted in. After this they are
+ * positions in a list rather than indices, and editing the recipe moves them
+ * the way it moves anything else.
  */
 function mergeGroup(lines, proposed, newId) {
   const already = lines.map((line) => line.text.toLowerCase());
@@ -258,8 +259,23 @@ function mergeGroup(lines, proposed, newId) {
     // repeating itself is one proposal, not two.
     if (text === '' || already.includes(key) || taken.includes(key)) continue;
     taken.push(key);
-    wanted.push({ at: placeOf(entry?.index, lines.length), text });
+    wanted.push({
+      at: placeOf(entry?.index, lines.length),
+      // The place is clamped into the group; the position asked for is not.
+      // That distinction is the whole of this: on a recipe with nothing under
+      // it every place clamps to 0, so the clamp is no order at all and the
+      // position the model asked for is the only order there is. A place that
+      // is not a place sorts last, the way it already lands last.
+      want: Number.isInteger(entry?.index) && entry.index >= 0 ? entry.index : Infinity,
+      text,
+    });
   }
+
+  // Stable, so proposals naming the same position — or no position at all —
+  // keep the order they were drafted in. Compared rather than subtracted:
+  // Infinity minus Infinity is NaN, and a comparator that returns NaN sorts
+  // to whatever the engine feels like.
+  wanted.sort((a, b) => (a.want === b.want ? 0 : a.want < b.want ? -1 : 1));
 
   const merged = [];
   const emitAt = (at) => {

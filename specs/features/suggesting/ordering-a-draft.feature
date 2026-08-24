@@ -32,7 +32,6 @@ Feature: What order the proposals sit in
       | Apple pie |
     And I open the recipe "Apple pie"
 
-  @planned
   @rule:proposals-sit-in-the-order-they-asked-for
   Rule: Proposals landing at one place sit in the order they asked for
 
