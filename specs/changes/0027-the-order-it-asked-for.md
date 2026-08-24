@@ -81,12 +81,35 @@ rule in that one.
 - **Not reading the order out of the step text.** The digits the model wrote
   into "10 Serve immediately" would recover the order, and using them is the
   parser this repo has refused twice — and #23 wants those digits gone anyway.
+  Sorting on the index the model gave in its own field needs no parser at all.
+- **Not taking the numbers out of the step text.** That is #23, it is a prompt
+  question rather than an ordering one, and it cannot be verified from here.
+  See *What this does to #23*.
 - **Not asking the model twice**, and not re-prompting for an order it already
   gave correctly.
 - **Not sorting the group itself.** Lines Theo wrote keep their positions
   exactly; only proposals sharing a place are ordered against each other.
 - **Not touching the clamp.** A place past the end still lands last. The bug is
   that clamping *also* discarded the order, not that clamping is wrong.
+
+## What this does to #23
+
+[#23](https://github.com/sargismarkosyan/todo-change/issues/23) is the other half
+of the same screenshot: every proposed step carrying its own number in its text,
+so the card reads *"5. 10 Serve immediately"* — the drawn number and the written
+one disagreeing.
+
+**This change makes that symptom quieter without fixing it, which is worth
+saying out loud.** Once proposals sit in the order they asked for, the model's
+written 1…6 line up with the gutter's 1…6 and only the line that asked for 10
+still disagrees. Anyone reading the card after this ships will see one odd line
+where there were three, and could reasonably conclude #23 went away.
+
+It has not. A second numbering system on the same line is still there, and it is
+still written into the book once accepted — where it goes stale the first time a
+step is moved. #23 stays open, and the *"first, just check"* it asks for is still
+owed: it needs a real on-device model, which no test in this repo can supply,
+because a fake model returns exactly what the test told it to.
 
 ## Data
 
