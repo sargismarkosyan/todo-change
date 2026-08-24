@@ -92,9 +92,12 @@ method. Said out loud here so it reads as a decision rather than an oversight.
 
 ## What changes
 
-**A new repository, `sargismarkosyan/spec-driven`**, holding a marketplace
-manifest and one plugin. One repo, one plugin, no split — the six skills are one
-method and there is no second consumer to justify separating them.
+**A new repository, [`sargismarkosyan/livespec`](https://github.com/sargismarkosyan/livespec)**,
+holding a marketplace manifest and one plugin. One repo, one plugin, no split —
+the six skills are one method and there is no second consumer to justify
+separating them. The name says the promise: the spec stays alive because the
+gates keep it honest, as against a spec-first toolchain that generates the code
+and leaves the document to rot.
 
 **Moves to the plugin:**
 
@@ -112,6 +115,16 @@ method and there is no second consumer to justify separating them.
 - The soul half of `testing.md` — behaviour versus unit, writing against the rule
   rather than the implementation, and why a flaky test is worse than none.
 - `skills.md` becomes the plugin's own README.
+- **All four templates** — `specs/changes/TEMPLATE.md`,
+  `specs/personas/TEMPLATE.md`, `specs/journeys/TEMPLATE.md`,
+  `specs/workflows/TEMPLATE.feature`, 274 lines. Three of the four already name
+  nothing about recipes and move as they stand. The change-spec template is the
+  exception: it prompts for Nell by name, for *workflow 5 (Return)*, and for the
+  `localStorage` shape. Those become placeholders — the persona, the promise most
+  at risk, the storage contract — and the skill fills them from the repo it is
+  standing in. **No templating engine.** The skill already reads
+  `specs/personas/` and `specs/spec.md`; writing the right nouns into a document
+  is the job it exists to do.
 - `tools/clip.py`, because only a skill ever runs it. Nothing in CI touches it.
 
 **Stays here:**
@@ -126,6 +139,11 @@ method and there is no second consumer to justify separating them.
   report, and the Pages deploy. It has to stay reviewable in a diff.
 - `CLAUDE.md`, trimmed to what the app is, where the bindings are, and that the
   process comes from the plugin.
+
+**`tools/gherkin.mjs` loses two conditions.** It skips `TEMPLATE.feature` and
+`TEMPLATE.md` by name in two places (`gherkin.mjs:28` and `gherkin.mjs:229`).
+With no template under `specs/`, both are dead and get deleted — the only line
+of implementation this change makes to a gate, and it removes rather than adds.
 
 **`.claude/skills/` is deleted here.** The repo's `.claude/settings.json` names
 the marketplace and enables the plugin, so a clone gets the process without a
@@ -197,8 +215,12 @@ loads. Nothing shipped to the browser is touched.
    bindings one.
 6. Point the marketplace at a sibling checkout, edit one skill, start a new
    session: the edit is live.
-7. `record-clip` produces a GIF from the plugin's copy of `clip.py` and writes it
+7. A change spec written from the plugin's template comes out naming this repo's
+   persona, this repo's always-promises and `localStorage` — the placeholders are
+   filled, not left as angle brackets, and nothing about the finished document
+   reads as more generic than 0027 does.
+8. `record-clip` produces a GIF from the plugin's copy of `clip.py` and writes it
    to `docs/screenshots/` as before.
-8. A scratch repository with only its own `specs/personas/` and
+9. A scratch repository with only its own `specs/personas/` and
    `specs/workflows/`, the plugin enabled, and no setup documents at all: the loop
    reaches an approved change spec.
