@@ -66,10 +66,11 @@ complaint — go find out what is actually happening.
   they lead to very different fixes.
 - Form a concrete hypothesis about the cause, and say how confident you are.
   A wrong guess stated as a guess is useful; a wrong guess stated as fact is not.
-- Reproduce it if you reasonably can. Serve the app
-  (`python3 -m http.server 8000`) and drive it with Playwright. Read the stored
-  state with `localStorage.getItem('todo-change.books')` and paste it into the
-  issue — a malformed or surprising stored value is very often the answer.
+- **Reproduce it.** Not "if convenient" — this is the step that decides whether
+  the issue is worth anything, and it has its own section below.
+- Read the stored state with `localStorage.getItem('todo-change.books')` and
+  paste it into the issue — a malformed or surprising stored value is very often
+  the answer.
 - Check whether it is really about persistence, since everything here is
   `localStorage`: does it survive reload, does it break on a second tab, does it
   break when the key is missing or corrupt.
@@ -78,6 +79,58 @@ complaint — go find out what is actually happening.
 
 If investigation shows the report is not reproducible, still file it — with what
 you tried and what you would need from the user to get further.
+
+### Reproduce it, and put the reproduction in the issue
+
+**A reproduction someone can run beats a description of one every time.** It is
+what turns "the AI proposes things in a funny order" into a defect with a known
+cause, and it is the difference between an issue that gets fixed and an issue
+that gets argued about.
+
+Prefer, in this order:
+
+1. **A runnable reproduction against the module.** Where the bug is in `src/`
+   rather than on screen, a few lines calling the function directly — with its
+   real output pasted underneath — is the strongest evidence there is. Paste it
+   as a fenced block, with the actual output, not the expected output.
+
+   ```js
+   usableDraft({ ingredients: [], steps: [ /* the answer that broke it */ ] },
+               { ingredients: [], steps: [] }, newId)
+   // steps come back in the order written above — 10 fifth, 5 sixth
+   ```
+
+   Whoever picks the issue up runs that first and knows in ten seconds whether
+   it still bites. **Re-run it before writing a spec**, because the code has
+   usually moved since the issue was filed.
+
+2. **Steps through the app**, when the bug is what the screen does. Serve it
+   (`npm run serve`) and drive it with Playwright. Number the steps from a
+   cleared `localStorage` so they start somewhere known, and say what is on
+   screen at the end, not just what is wrong with it.
+
+**Say which build you reproduced on**, and reproduce on `HEAD` rather than on
+the build in the screenshot. Those differ more often than not — a user reports
+from the version they have, and the fix may already be in. An issue that says
+*"still reproduces at `<sha>`"* is worth several that say *"reproducible: yes"*.
+
+### When you cannot reproduce it here
+
+Some things cannot be settled from this machine — anything needing a real
+on-device model is the standing example, because a fake one returns whatever the
+test told it to and proves nothing about what a model does.
+
+Say so plainly, and then **do the work that makes the check cheap for whoever
+can run it**:
+
+- name the exact thing to run, and where;
+- say what result closes the issue and what result escalates it;
+- where a page or a script would answer it in one go, write that and link it.
+
+What is not acceptable is filing *"somebody should check this"* with no owner
+and no method. That is how a one-minute check goes unrun for a dozen versions.
+Set **Reproducible:** to `unverified at HEAD — <what would settle it>` so the
+gap is legible in the issue list rather than buried in the body.
 
 ## 4. Check for duplicates
 
@@ -110,7 +163,8 @@ build.
 > <the user's own words, verbatim — do not clean them up>
 
 **App version:** <spec number at HEAD, e.g. 0001>
-**Reproducible:** yes / no / partly
+**Reproducible:** yes / no / partly / unverified at HEAD — <what would settle it>
+**Reproduced on:** <sha or spec number you actually ran it against>
 
 ## Screenshot
 
@@ -129,6 +183,9 @@ build.
 
 **Expected:** ...
 **Actual:** ...
+
+<a runnable reproduction where one is possible — the call, and its real output
+pasted underneath. See *Reproduce it* above.>
 
 ## Technical findings
 
