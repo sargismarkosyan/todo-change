@@ -24,8 +24,8 @@ has held sixteen times is indistinguishable, from the inside, from one about to
 fail.
 
 The workflow this sits in is therefore none of the six. It sits in
-[`setup/process.md`](../setup/process.md) and
-[`setup/pipeline.md`](../setup/pipeline.md), which say what a version has to
+[`setup/process.md`](https://github.com/sargismarkosyan/livespec/blob/main/method/process.md) and
+[`setup/pipeline.md`](https://github.com/sargismarkosyan/livespec/blob/main/method/gates.md), which say what a version has to
 survive before it counts.
 
 ## The job behind the request
@@ -392,7 +392,7 @@ The screenshot pass, by hand. There is no screenshot — nothing on screen chang
    **This is a correction to what this spec said before it was approved**, which
    claimed byte-identical. The claim was made before the references were counted,
    and a stale path in a comment is the case
-   [process.md](../setup/process.md#when-the-process-gets-in-the-way) says to fix
+   [process.md](https://github.com/sargismarkosyan/livespec/blob/main/method/process.md#when-the-process-gets-in-the-way) says to fix
    and say so. `src/app.mjs:190` pointed at
    `specs/features/look/within-reach.feature`, which after this change is a path
    that does not exist.

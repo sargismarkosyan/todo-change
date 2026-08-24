@@ -1,13 +1,13 @@
 # Spec 0028: Somebody else's setup
 
-- **Status:** proposed
+- **Status:** approved
 - **Issue:** none — direct request
 
 ## Who this is for
 
 **Not Theo, and not Nell.** Nothing a person using the app can see moves. This
 is the second change of the shape
-[process.md](../setup/process.md#a-technical-change-that-serves-no-workflow-is-correct-not-a-gap)
+[process.md](https://github.com/sargismarkosyan/livespec/blob/main/method/process.md#a-technical-change-that-serves-no-workflow-is-correct-not-a-gap)
 describes and [change 0016](0016-somebody-elses-frame.md) is the worked example
 of: taken for whoever owns the process rather than for whoever uses the product,
 argued in the open, with every workflow coming out the far side exactly the shape

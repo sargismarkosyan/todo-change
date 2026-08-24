@@ -8,7 +8,7 @@
 **Not Nell, and nothing on screen changes.** This serves whoever opens `specs/`
 next: the agent reading it to write the following spec, and the human reviewing
 what it wrote. A technical change that serves no workflow is correct rather than
-a gap — see [setup/process.md](../setup/process.md) — and this one serves none,
+a gap — see [setup/process.md](https://github.com/sargismarkosyan/livespec/blob/main/method/process.md) — and this one serves none,
 so it says so here instead of filing itself under a workflow to fill the box.
 
 ## The job behind the request

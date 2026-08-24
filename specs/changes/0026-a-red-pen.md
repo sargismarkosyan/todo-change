@@ -17,7 +17,7 @@ No workflow file and no persona file changes. Correcting a written line is
 `cook-and-correct` territory, but that attempt happens with a pan going and one
 thumb, and drafting is neither — tagging this feature with that workflow to make
 the map look fuller is the bad tag
-[process.md](../setup/process.md#a-technical-change-that-serves-no-workflow-is-correct-not-a-gap)
+[process.md](https://github.com/sargismarkosyan/livespec/blob/main/method/process.md#a-technical-change-that-serves-no-workflow-is-correct-not-a-gap)
 warns about.
 
 ## The job behind the request

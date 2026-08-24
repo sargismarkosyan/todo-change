@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "livespec": {
+      "source": {
+        "source": "github",
+        "repo": "sargismarkosyan/livespec"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "livespec@livespec": true
+  }
+}
